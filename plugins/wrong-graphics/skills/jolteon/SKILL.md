@@ -1,6 +1,6 @@
 ---
 name: jolteon
-description: Render, light, shade, inspect, and mathematically verify 3D scenes and assets in milliseconds using Jolteon (~1.1 MB pure-Rust / 479 KB WASM headless 3D renderer with zero external Rust dependencies, 3 engines: realtime, fast, pt, OpenPBR v1.1.2, AgX, 9-invariant --strict oracle, and opt-in Apple Metal 3 + 7 KB MetalRR). Use whenever a task involves rendering .glb/.gltf/.obj/.stl/.usda/.blend assets, lookdev lighting, path tracing, 4-view/6-view contact sheets, Radiance .hdr IBL, OpenEXR Cryptomatte export, or agent-verified 3D visuals.
+description: "Render, light, shade, inspect, and mathematically verify 3D scenes and assets in milliseconds using Jolteon (~1.1 MB pure-Rust / 479 KB WASM headless 3D renderer with zero external Rust dependencies, 3 engines: realtime, fast, pt, OpenPBR v1.1.2, AgX, 9-invariant --strict oracle, and opt-in Apple Metal 3 + 7 KB MetalRR). Use whenever a task involves rendering .glb/.gltf/.obj/.stl/.usda/.blend assets, lookdev lighting, path tracing, 4-view/6-view contact sheets, Radiance .hdr IBL, OpenEXR Cryptomatte export, or agent-verified 3D visuals."
 ---
 
 # Jolteon — Headless 3D Rendering Skill
