@@ -1,0 +1,19 @@
+{
+  "name": "wrong-graphics",
+  "version": "0.2.1",
+  "description": "Combined Wrong.Systems graphics stack: achieve goal-planner MCP gateway plus vendored Clipen, Sculta, Hullyeah, BoneDry, and Jolteon headless 2D/3D engines with skills and JIT routing hooks.",
+  "author": {
+    "name": "WrongNebula (vendored by markbentzjr)",
+    "url": "https://wrong.systems"
+  },
+  "homepage": "https://wrong.systems/planner",
+  "repository": "https://github.com/wrong-nebula/planner",
+  "keywords": [
+    "3d",
+    "cad",
+    "graphics",
+    "mcp",
+    "rendering",
+    "goal-planner"
+  ]
+}
