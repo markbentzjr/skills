@@ -1,0 +1,10 @@
+asm = load("-")
+rig = asm
+  | rig_from_parts(root="base", name="forma_gearbox_rig", density=7850)
+  | joint("j_drive", parent="base", child="drive_gear", type="hinge", anchor=(0, 0, 0.044), axis=(0, 0, 1))
+  | joint("j_pinion", parent="base", child="pinion_gear", type="hinge", anchor=(0.0885, 0, 0.044), axis=(0, 0, 1))
+  | joint("j_arm", parent="pinion_gear", child="output_arm", type="fixed", anchor=(0.0885, 0, 0.068))
+  | gear_couple("g_mesh", master="j_drive", slave="j_pinion", ratio=-2.0)
+clip = rig
+  | animate(name="gear_cycle", duration=2.0, fps=30, loop=true)
+  | actuate("j_drive", from=0, to=360)

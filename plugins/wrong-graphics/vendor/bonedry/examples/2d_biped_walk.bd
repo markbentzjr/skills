@@ -1,0 +1,9 @@
+// 2D side-view biped with C2 quintic 2-bone IK walk cycle & genuine flared 2D XPBD cloth cloak
+rig = biped_2d("hero_2d", height=1.75)
+
+clip = rig
+  | animate(name="walk_2d", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.4, stride=0.68, step_height=0.11, bounce=0.04)
+  | cloth_sim(wind=(-1.2, 0.0), gust=0.65, substeps=8, iterations=6, collide_body=true)
+  | squash_stretch(links=["pelvis", "torso"], factor=0.05)
+  | lint(swept_collision=false, foot_slide=true)

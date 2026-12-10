@@ -1,0 +1,11 @@
+[package]
+name = "bonedry-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-render = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

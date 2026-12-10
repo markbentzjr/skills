@@ -1,0 +1,7 @@
+// 2D Physics Ragdoll dropping onto ground with revolute joint limits, contacts, friction & restitution
+rig = ragdoll_2d("ragdoll_2d")
+
+clip = rig
+  | animate(name="ragdoll_drop", duration=1.8, fps=60, loop=false)
+  | simulate_2d(substeps=10, iterations=6, impulse=(0.8, 0.2), target="torso")
+  | lint(swept_collision=false)

@@ -1,0 +1,1629 @@
+{
+  "tokenizer": "o200k_base",
+  "models": [
+    "flash_lite",
+    "flash",
+    "pro"
+  ],
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "conditions": [
+    "python_blender",
+    "bonedry"
+  ],
+  "max_turns": 3,
+  "summary": {
+    "overall": {
+      "python_blender": {
+        "n": 12,
+        "pass_at_1_count": 4,
+        "pass_at_1_pct": 33.3,
+        "pass_at_3_count": 8,
+        "pass_at_3_pct": 66.7,
+        "avg_turn1_tokens": 2949.3,
+        "avg_cumulative_tokens": 5458.4,
+        "avg_lines": 264,
+        "median_exec_ms": 697.2
+      },
+      "bonedry": {
+        "n": 12,
+        "pass_at_1_count": 9,
+        "pass_at_1_pct": 75.0,
+        "pass_at_3_count": 11,
+        "pass_at_3_pct": 91.7,
+        "avg_turn1_tokens": 439.2,
+        "avg_cumulative_tokens": 607.6,
+        "avg_lines": 16.6,
+        "median_exec_ms": 9.24
+      }
+    },
+    "by_model": {
+      "flash_lite": {
+        "python_blender": {
+          "n": 4,
+          "pass_at_1_count": 0,
+          "pass_at_1_pct": 0.0,
+          "pass_at_3_count": 0,
+          "pass_at_3_pct": 0.0,
+          "avg_turn1_tokens": 1597.8,
+          "avg_cumulative_tokens": 4829,
+          "avg_lines": 119,
+          "median_exec_ms": 757.97
+        },
+        "bonedry": {
+          "n": 4,
+          "pass_at_1_count": 2,
+          "pass_at_1_pct": 50.0,
+          "pass_at_3_count": 3,
+          "pass_at_3_pct": 75.0,
+          "avg_turn1_tokens": 453.2,
+          "avg_cumulative_tokens": 837.5,
+          "avg_lines": 15.8,
+          "median_exec_ms": 9.79
+        }
+      },
+      "flash": {
+        "python_blender": {
+          "n": 4,
+          "pass_at_1_count": 3,
+          "pass_at_1_pct": 75.0,
+          "pass_at_3_count": 4,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 3683.8,
+          "avg_cumulative_tokens": 4514.5,
+          "avg_lines": 320.5,
+          "median_exec_ms": 541.07
+        },
+        "bonedry": {
+          "n": 4,
+          "pass_at_1_count": 3,
+          "pass_at_1_pct": 75.0,
+          "pass_at_3_count": 4,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 391,
+          "avg_cumulative_tokens": 512,
+          "avg_lines": 16.2,
+          "median_exec_ms": 9.36
+        }
+      },
+      "pro": {
+        "python_blender": {
+          "n": 4,
+          "pass_at_1_count": 1,
+          "pass_at_1_pct": 25.0,
+          "pass_at_3_count": 4,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 3566.5,
+          "avg_cumulative_tokens": 7031.8,
+          "avg_lines": 352.5,
+          "median_exec_ms": 637.19
+        },
+        "bonedry": {
+          "n": 4,
+          "pass_at_1_count": 4,
+          "pass_at_1_pct": 100.0,
+          "pass_at_3_count": 4,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 473.2,
+          "avg_cumulative_tokens": 473.2,
+          "avg_lines": 17.8,
+          "median_exec_ms": 9.24
+        }
+      }
+    },
+    "by_task": {
+      "T1": {
+        "python_blender": {
+          "n": 3,
+          "pass_at_1_count": 0,
+          "pass_at_1_pct": 0.0,
+          "pass_at_3_count": 2,
+          "pass_at_3_pct": 66.7,
+          "avg_turn1_tokens": 2710.7,
+          "avg_cumulative_tokens": 5960.7,
+          "avg_lines": 243,
+          "median_exec_ms": 631.93
+        },
+        "bonedry": {
+          "n": 3,
+          "pass_at_1_count": 1,
+          "pass_at_1_pct": 33.3,
+          "pass_at_3_count": 2,
+          "pass_at_3_pct": 66.7,
+          "avg_turn1_tokens": 526,
+          "avg_cumulative_tokens": 1054.7,
+          "avg_lines": 20.7,
+          "median_exec_ms": 12.48
+        }
+      },
+      "T2": {
+        "python_blender": {
+          "n": 3,
+          "pass_at_1_count": 1,
+          "pass_at_1_pct": 33.3,
+          "pass_at_3_count": 2,
+          "pass_at_3_pct": 66.7,
+          "avg_turn1_tokens": 4722.3,
+          "avg_cumulative_tokens": 7952.3,
+          "avg_lines": 404.3,
+          "median_exec_ms": 632.88
+        },
+        "bonedry": {
+          "n": 3,
+          "pass_at_1_count": 3,
+          "pass_at_1_pct": 100.0,
+          "pass_at_3_count": 3,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 263.7,
+          "avg_cumulative_tokens": 263.7,
+          "avg_lines": 11.7,
+          "median_exec_ms": 680.4
+        }
+      },
+      "T3": {
+        "python_blender": {
+          "n": 3,
+          "pass_at_1_count": 1,
+          "pass_at_1_pct": 33.3,
+          "pass_at_3_count": 2,
+          "pass_at_3_pct": 66.7,
+          "avg_turn1_tokens": 3256.3,
+          "avg_cumulative_tokens": 6373.3,
+          "avg_lines": 318.7,
+          "median_exec_ms": 642.45
+        },
+        "bonedry": {
+          "n": 3,
+          "pass_at_1_count": 3,
+          "pass_at_1_pct": 100.0,
+          "pass_at_3_count": 3,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 599,
+          "avg_cumulative_tokens": 599,
+          "avg_lines": 18,
+          "median_exec_ms": 6.03
+        }
+      },
+      "T4": {
+        "python_blender": {
+          "n": 3,
+          "pass_at_1_count": 2,
+          "pass_at_1_pct": 66.7,
+          "pass_at_3_count": 2,
+          "pass_at_3_pct": 66.7,
+          "avg_turn1_tokens": 1108,
+          "avg_cumulative_tokens": 1547.3,
+          "avg_lines": 90,
+          "median_exec_ms": 1095.11
+        },
+        "bonedry": {
+          "n": 3,
+          "pass_at_1_count": 2,
+          "pass_at_1_pct": 66.7,
+          "pass_at_3_count": 3,
+          "pass_at_3_pct": 100.0,
+          "avg_turn1_tokens": 368,
+          "avg_cumulative_tokens": 513,
+          "avg_lines": 16,
+          "median_exec_ms": 5.81
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial_id": "flash_lite__T1__python_blender",
+      "model": "flash_lite",
+      "task": "T1",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": false,
+      "turns_to_pass": null,
+      "turns_attempted": 3,
+      "turn1_tokens": 1763,
+      "cumulative_tokens": 3955,
+      "final_lines": 65,
+      "final_exec_ms": 759.3,
+      "runtime": "blender_bpy",
+      "final_oracle": {
+        "pass": false,
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"/Applications/Blender.app/Contents/Resources/5.3/scripts/modules/addon_utils.py\", line 644, in reset_all\n    for mod_name, _mod_path in _bpy.path.module_names(path, package=pkg_id):\n                               ~~~~~"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 1465.68,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 0.0,
+            "rocker_amp_deg": 0.0,
+            "max_pin_c_err_m": 0.171356,
+            "max_pin_b_err_m": 0.200118,
+            "loop_dp_m": 0.000146,
+            "loop_dr_deg": 2.444,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 1763,
+          "lines": 126
+        },
+        {
+          "turn": 2,
+          "runtime": "blender_bpy",
+          "exec_ms": 892.0,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 0.0,
+            "rocker_amp_deg": 0.0,
+            "max_pin_c_err_m": 0.171356,
+            "max_pin_b_err_m": 0.200118,
+            "loop_dp_m": 0.000146,
+            "loop_dr_deg": 2.444,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 1331,
+          "lines": 112
+        },
+        {
+          "turn": 3,
+          "runtime": "blender_bpy",
+          "exec_ms": 759.3,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"/Applications/Blender.app/Contents/Resources/5.3/scripts/modules/addon_utils.py\", line 644, in reset_all\n    for mod_name, _mod_path in _bpy.path.module_names(path, package=pkg_id):\n                               ~~~~~"
+          },
+          "tokens_o200k": 861,
+          "lines": 65
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T1__bonedry",
+      "model": "flash_lite",
+      "task": "T1",
+      "condition": "bonedry",
+      "pass_at_1": false,
+      "pass_at_3": false,
+      "turns_to_pass": null,
+      "turns_attempted": 3,
+      "turn1_tokens": 518,
+      "cumulative_tokens": 1620,
+      "final_lines": 19,
+      "final_exec_ms": 17.29,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": false,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 0.0,
+        "rocker_amp_deg": 0.0,
+        "max_pin_c_err_m": 0.0,
+        "max_pin_b_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 16.06,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 360.0,
+            "rocker_amp_deg": 41.8,
+            "max_pin_c_err_m": 0.015915,
+            "max_pin_b_err_m": 0.043126,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 518,
+          "lines": 18
+        },
+        {
+          "turn": 2,
+          "exec_ms": 12.12,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 360.0,
+            "rocker_amp_deg": 41.8,
+            "max_pin_c_err_m": 0.015913,
+            "max_pin_b_err_m": 0.043127,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 544,
+          "lines": 18
+        },
+        {
+          "turn": 3,
+          "exec_ms": 17.29,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 0.0,
+            "rocker_amp_deg": 0.0,
+            "max_pin_c_err_m": 0.0,
+            "max_pin_b_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 558,
+          "lines": 19
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T2__python_blender",
+      "model": "flash_lite",
+      "task": "T2",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": false,
+      "turns_to_pass": null,
+      "turns_attempted": 3,
+      "turn1_tokens": 1902,
+      "cumulative_tokens": 5977,
+      "final_lines": 141,
+      "final_exec_ms": 751.95,
+      "runtime": "blender_bpy",
+      "final_oracle": {
+        "pass": false,
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/z5/6rm_mqdx6nz17tgp5kwpksb80000gn/T/grade_T2_python_blender_t3_dgqc0r87/run_turn_3.py\", line 9, in <module>\n    with open(os.path.join(OUT_DIR, \"inertial_data.json\"), \"r\") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFi"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 726.23,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "Traceback (most recent call last):\n  File \"/var/folders/z5/6rm_mqdx6nz17tgp5kwpksb80000gn/T/grade_T2_python_blender_t1__341ducj/run_turn_1.py\", line 10, in <module>\n    with open(os.path.join(OUT_DIR, \"inertial_data.json\"), \"r\") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nF"
+          },
+          "tokens_o200k": 1902,
+          "lines": 145
+        },
+        {
+          "turn": 2,
+          "runtime": "blender_bpy",
+          "exec_ms": 694.87,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "Traceback (most recent call last):\n  File \"/var/folders/z5/6rm_mqdx6nz17tgp5kwpksb80000gn/T/grade_T2_python_blender_t2_05auqla8/run_turn_2.py\", line 9, in <module>\n    with open(os.path.join(OUT_DIR, \"inertial_data.json\"), \"r\") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFi"
+          },
+          "tokens_o200k": 2156,
+          "lines": 151
+        },
+        {
+          "turn": 3,
+          "runtime": "blender_bpy",
+          "exec_ms": 751.95,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "Traceback (most recent call last):\n  File \"/var/folders/z5/6rm_mqdx6nz17tgp5kwpksb80000gn/T/grade_T2_python_blender_t3_dgqc0r87/run_turn_3.py\", line 9, in <module>\n    with open(os.path.join(OUT_DIR, \"inertial_data.json\"), \"r\") as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFi"
+          },
+          "tokens_o200k": 1919,
+          "lines": 141
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T2__bonedry",
+      "model": "flash_lite",
+      "task": "T2",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 285,
+      "cumulative_tokens": 285,
+      "final_lines": 9,
+      "final_exec_ms": 13.55,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.2e-05,
+        "loop_dp_m": 2e-06,
+        "loop_dr_deg": 0.002,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 13.55,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 360.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 1e-06,
+            "arm_lock_err_m": 1.2e-05,
+            "loop_dp_m": 2e-06,
+            "loop_dr_deg": 0.002,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 285,
+          "lines": 9
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T3__python_blender",
+      "model": "flash_lite",
+      "task": "T3",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": false,
+      "turns_to_pass": null,
+      "turns_attempted": 3,
+      "turn1_tokens": 1708,
+      "cumulative_tokens": 7048,
+      "final_lines": 221,
+      "final_exec_ms": 756.64,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": false,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.43281,
+          0.61612,
+          0.28273
+        ],
+        "max_wp_err_m": 0.61612,
+        "max_joint_gap_m": 0.0,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 764.51,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "Traceback (most recent call last):\n  File \"/var/folders/z5/6rm_mqdx6nz17tgp5kwpksb80000gn/T/grade_T3_python_blender_t1_5v8gu3_1/run_turn_1.py\", line 4, in <module>\n    from scipy.optimize import minimize\nModuleNotFoundError: No module named 'scipy'"
+          },
+          "tokens_o200k": 1708,
+          "lines": 133
+        },
+        {
+          "turn": 2,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 672.07,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.43281,
+              0.61612,
+              0.28273
+            ],
+            "max_wp_err_m": 0.61612,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 2572,
+          "lines": 212
+        },
+        {
+          "turn": 3,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 756.64,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.43281,
+              0.61612,
+              0.28273
+            ],
+            "max_wp_err_m": 0.61612,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 2768,
+          "lines": 221
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T3__bonedry",
+      "model": "flash_lite",
+      "task": "T3",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 575,
+      "cumulative_tokens": 575,
+      "final_lines": 18,
+      "final_exec_ms": 6.03,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.00132,
+          0.00526,
+          0.00587
+        ],
+        "max_wp_err_m": 0.00587,
+        "max_joint_gap_m": 0.001843,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 6.03,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.00132,
+              0.00526,
+              0.00587
+            ],
+            "max_wp_err_m": 0.00587,
+            "max_joint_gap_m": 0.001843,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 575,
+          "lines": 18
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T4__python_blender",
+      "model": "flash_lite",
+      "task": "T4",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": false,
+      "turns_to_pass": null,
+      "turns_attempted": 3,
+      "turn1_tokens": 1018,
+      "cumulative_tokens": 2336,
+      "final_lines": 49,
+      "final_exec_ms": 1035.73,
+      "runtime": "blender_bpy",
+      "final_oracle": {
+        "pass": false,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 60.0,
+        "collided": true,
+        "min_gap_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 867.96,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "post_ok": true,
+            "arm_ok": false,
+            "arm_swept_deg": 60.0,
+            "collided": true,
+            "min_gap_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 1018,
+          "lines": 71
+        },
+        {
+          "turn": 2,
+          "runtime": "blender_bpy",
+          "exec_ms": 837.2,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "missing arm/post mesh geometry in GLB"
+          },
+          "tokens_o200k": 776,
+          "lines": 55
+        },
+        {
+          "turn": 3,
+          "runtime": "blender_bpy",
+          "exec_ms": 1035.73,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 60.0,
+            "collided": true,
+            "min_gap_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 542,
+          "lines": 49
+        }
+      ]
+    },
+    {
+      "trial_id": "flash_lite__T4__bonedry",
+      "model": "flash_lite",
+      "task": "T4",
+      "condition": "bonedry",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 435,
+      "cumulative_tokens": 870,
+      "final_lines": 17,
+      "final_exec_ms": 5.61,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 50.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 6.78,
+          "exit_code": 2,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "error: strict lint failed:\n[ERR SWEPT_INTERPENETRATION] swept collision between 'arm' and 'post' at t=0.7524s (gap=0.00006m)\n[ERR SWEPT_INTERPENETRATION] swept collision between 'arm' and 'post' at t=0.8000s (gap=0.00000m)\n[ERR SWEPT_INTERPENETRATION] swept collision between 'arm' and 'post' at t=0."
+          },
+          "tokens_o200k": 435,
+          "lines": 17
+        },
+        {
+          "turn": 2,
+          "exec_ms": 5.61,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 50.0,
+            "collided": false,
+            "min_gap_m": 0.11,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 435,
+          "lines": 17
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T1__python_blender",
+      "model": "flash",
+      "task": "T1",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 3463,
+      "cumulative_tokens": 6786,
+      "final_lines": 312,
+      "final_exec_ms": 73.71,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 360.0,
+        "rocker_amp_deg": 48.58,
+        "max_pin_c_err_m": 0.0,
+        "max_pin_b_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 81.41,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 360.0,
+            "rocker_amp_deg": 48.58,
+            "max_pin_c_err_m": 0.145041,
+            "max_pin_b_err_m": 0.279975,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 3463,
+          "lines": 301
+        },
+        {
+          "turn": 2,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 73.71,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 360.0,
+            "rocker_amp_deg": 48.58,
+            "max_pin_c_err_m": 0.0,
+            "max_pin_b_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 3323,
+          "lines": 312
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T1__bonedry",
+      "model": "flash",
+      "task": "T1",
+      "condition": "bonedry",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 459,
+      "cumulative_tokens": 943,
+      "final_lines": 21,
+      "final_exec_ms": 12.48,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 359.88,
+        "rocker_amp_deg": 48.58,
+        "max_pin_c_err_m": 2.7e-05,
+        "max_pin_b_err_m": 4.5e-05,
+        "loop_dp_m": 0.000182,
+        "loop_dr_deg": 0.122,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 13.08,
+          "exit_code": 2,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "error": "error: strict lint failed:\n[ERR SWEPT_INTERPENETRATION] swept collision between 'ground' and 'coupler' at t=0.4721s (gap=0.00008m)\n[ERR SWEPT_INTERPENETRATION] swept collision between 'ground' and 'coupler' at t=0.5000s (gap=0.00000m)\n[ERR SWEPT_INTERPENETRATION] swept collision between 'ground' and"
+          },
+          "tokens_o200k": 459,
+          "lines": 19
+        },
+        {
+          "turn": 2,
+          "exec_ms": 12.48,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 359.88,
+            "rocker_amp_deg": 48.58,
+            "max_pin_c_err_m": 2.7e-05,
+            "max_pin_b_err_m": 4.5e-05,
+            "loop_dp_m": 0.000182,
+            "loop_dr_deg": 0.122,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 484,
+          "lines": 21
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T2__python_blender",
+      "model": "flash",
+      "task": "T2",
+      "condition": "python_blender",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 6187,
+      "cumulative_tokens": 6187,
+      "final_lines": 532,
+      "final_exec_ms": 632.88,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 0.0,
+        "arm_lock_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 632.88,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 360.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 0.0,
+            "arm_lock_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 6187,
+          "lines": 532
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T2__bonedry",
+      "model": "flash",
+      "task": "T2",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 234,
+      "cumulative_tokens": 234,
+      "final_lines": 12,
+      "final_exec_ms": 697.6,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.2e-05,
+        "loop_dp_m": 9e-06,
+        "loop_dr_deg": 0.006,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 697.6,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 360.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 1e-06,
+            "arm_lock_err_m": 1.2e-05,
+            "loop_dp_m": 9e-06,
+            "loop_dr_deg": 0.006,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 234,
+          "lines": 12
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T3__python_blender",
+      "model": "flash",
+      "task": "T3",
+      "condition": "python_blender",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 4217,
+      "cumulative_tokens": 4217,
+      "final_lines": 363,
+      "final_exec_ms": 449.26,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_wp_err_m": 0.0,
+        "max_joint_gap_m": 0.0,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 449.26,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_wp_err_m": 0.0,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 4217,
+          "lines": 363
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T3__bonedry",
+      "model": "flash",
+      "task": "T3",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 581,
+      "cumulative_tokens": 581,
+      "final_lines": 18,
+      "final_exec_ms": 6.24,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_wp_err_m": 0.0,
+        "max_joint_gap_m": 0.0,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 6.24,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_wp_err_m": 0.0,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 581,
+          "lines": 18
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T4__python_blender",
+      "model": "flash",
+      "task": "T4",
+      "condition": "python_blender",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 868,
+      "cumulative_tokens": 868,
+      "final_lines": 75,
+      "final_exec_ms": 1095.11,
+      "runtime": "blender_bpy",
+      "final_oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 75.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 1095.11,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 75.0,
+            "collided": false,
+            "min_gap_m": 0.11,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 868,
+          "lines": 75
+        }
+      ]
+    },
+    {
+      "trial_id": "flash__T4__bonedry",
+      "model": "flash",
+      "task": "T4",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 290,
+      "cumulative_tokens": 290,
+      "final_lines": 14,
+      "final_exec_ms": 5.81,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 90.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 5.81,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 90.0,
+            "collided": false,
+            "min_gap_m": 0.11,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 290,
+          "lines": 14
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T1__python_blender",
+      "model": "pro",
+      "task": "T1",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 2906,
+      "cumulative_tokens": 7141,
+      "final_lines": 352,
+      "final_exec_ms": 631.93,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 360.0,
+        "rocker_amp_deg": 48.58,
+        "max_pin_c_err_m": 0.0,
+        "max_pin_b_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 804.35,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 0.0,
+            "rocker_amp_deg": 0.0,
+            "max_pin_c_err_m": 0.164548,
+            "max_pin_b_err_m": 0.2,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 2906,
+          "lines": 287
+        },
+        {
+          "turn": 2,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 631.93,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 360.0,
+            "rocker_amp_deg": 48.58,
+            "max_pin_c_err_m": 0.0,
+            "max_pin_b_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 4235,
+          "lines": 352
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T1__bonedry",
+      "model": "pro",
+      "task": "T1",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 601,
+      "cumulative_tokens": 601,
+      "final_lines": 22,
+      "final_exec_ms": 12.04,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 359.88,
+        "rocker_amp_deg": 48.58,
+        "max_pin_c_err_m": 2.4e-05,
+        "max_pin_b_err_m": 4.4e-05,
+        "loop_dp_m": 0.000182,
+        "loop_dr_deg": 0.122,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 12.04,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "ground_disp_m": 0.0,
+            "crank_swept_deg": 359.88,
+            "rocker_amp_deg": 48.58,
+            "max_pin_c_err_m": 2.4e-05,
+            "max_pin_b_err_m": 4.4e-05,
+            "loop_dp_m": 0.000182,
+            "loop_dr_deg": 0.122,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 601,
+          "lines": 22
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T2__python_blender",
+      "model": "pro",
+      "task": "T2",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 6078,
+      "cumulative_tokens": 11693,
+      "final_lines": 540,
+      "final_exec_ms": 628.42,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 0.0,
+        "arm_lock_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 733.92,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 0.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 0.088,
+            "arm_lock_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 6078,
+          "lines": 574
+        },
+        {
+          "turn": 2,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 628.42,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 360.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 0.0,
+            "arm_lock_err_m": 0.0,
+            "loop_dp_m": 0.0,
+            "loop_dr_deg": 0.0,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 5615,
+          "lines": 540
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T2__bonedry",
+      "model": "pro",
+      "task": "T2",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 272,
+      "cumulative_tokens": 272,
+      "final_lines": 14,
+      "final_exec_ms": 680.4,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.2e-05,
+        "loop_dp_m": 9e-06,
+        "loop_dr_deg": 0.006,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 680.4,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "drive_total_deg": 360.0,
+            "max_gear_ratio_err_deg": 0.0,
+            "pinion_axis_drift_m": 1e-06,
+            "arm_lock_err_m": 1.2e-05,
+            "loop_dp_m": 9e-06,
+            "loop_dr_deg": 0.006,
+            "mass_rel_err": 0.0,
+            "urdf_ok": true,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 272,
+          "lines": 14
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T3__python_blender",
+      "model": "pro",
+      "task": "T3",
+      "condition": "python_blender",
+      "pass_at_1": false,
+      "pass_at_3": true,
+      "turns_to_pass": 2,
+      "turns_attempted": 2,
+      "turn1_tokens": 3844,
+      "cumulative_tokens": 7855,
+      "final_lines": 372,
+      "final_exec_ms": 642.45,
+      "runtime": "python_trimesh_scipy",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_wp_err_m": 0.0,
+        "max_joint_gap_m": 0.0,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 600.57,
+          "exit_code": 0,
+          "passed": false,
+          "oracle": {
+            "pass": false,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.42732,
+              0.60518,
+              0.27491
+            ],
+            "max_wp_err_m": 0.60518,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 3844,
+          "lines": 362
+        },
+        {
+          "turn": 2,
+          "runtime": "python_trimesh_scipy",
+          "exec_ms": 642.45,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_wp_err_m": 0.0,
+            "max_joint_gap_m": 0.0,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 4011,
+          "lines": 372
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T3__bonedry",
+      "model": "pro",
+      "task": "T3",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 641,
+      "cumulative_tokens": 641,
+      "final_lines": 18,
+      "final_exec_ms": 5.28,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.00026,
+          0.00032,
+          0.00057
+        ],
+        "max_wp_err_m": 0.00057,
+        "max_joint_gap_m": 0.000117,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 5.28,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "base_disp_m": 0.0,
+            "waypoint_errs_m": [
+              0.00026,
+              0.00032,
+              0.00057
+            ],
+            "max_wp_err_m": 0.00057,
+            "max_joint_gap_m": 0.000117,
+            "loop_dp_m": 0.0,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 641,
+          "lines": 18
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T4__python_blender",
+      "model": "pro",
+      "task": "T4",
+      "condition": "python_blender",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 1438,
+      "cumulative_tokens": 1438,
+      "final_lines": 146,
+      "final_exec_ms": 1436.55,
+      "runtime": "blender_bpy",
+      "final_oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 90.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "runtime": "blender_bpy",
+          "exec_ms": 1436.55,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 90.0,
+            "collided": false,
+            "min_gap_m": 0.11,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 1438,
+          "lines": 146
+        }
+      ]
+    },
+    {
+      "trial_id": "pro__T4__bonedry",
+      "model": "pro",
+      "task": "T4",
+      "condition": "bonedry",
+      "pass_at_1": true,
+      "pass_at_3": true,
+      "turns_to_pass": 1,
+      "turns_attempted": 1,
+      "turn1_tokens": 379,
+      "cumulative_tokens": 379,
+      "final_lines": 17,
+      "final_exec_ms": 6.45,
+      "runtime": "bonedry_native",
+      "final_oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 90.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "exec_ms": 6.45,
+          "exit_code": 0,
+          "passed": true,
+          "oracle": {
+            "pass": true,
+            "post_ok": true,
+            "arm_ok": true,
+            "arm_swept_deg": 90.0,
+            "collided": false,
+            "min_gap_m": 0.11,
+            "quat_flips": 0
+          },
+          "tokens_o200k": 379,
+          "lines": 17
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[package]
+name = "bonedry-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-cli = { path = "../bonedry-cli" }
+serde_json = { workspace = true }

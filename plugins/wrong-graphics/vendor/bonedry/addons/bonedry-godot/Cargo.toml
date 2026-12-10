@@ -1,0 +1,11 @@
+[package]
+name = "bonedry-godot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-bind = { workspace = true }
+bonedry-export = { workspace = true }
+serde = { workspace = true }

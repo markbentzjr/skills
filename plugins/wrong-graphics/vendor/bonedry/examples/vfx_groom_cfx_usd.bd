@@ -1,0 +1,11 @@
+// VFX / CFX OpenUSD Pipeline: Guide-Driven UsdGeomBasisCurves Groom + XPBD Cape + Motion-Blur Shutter & Velocities
+hero = biped_rig("vfx_hero", res=24, stiffness=0.55, cor=true, mode="cor")
+  | cloth_cape("cape", attach="chest", width_top=0.36, width_bottom=0.64, length=0.90, cols=6, rows=8, color=(0.74, 0.18, 0.20))
+  | groom_curves("hero_groom", attach="head", guides=8, strands=48, cvs=6, length=0.44, clump=0.45, width_root=0.008, width_tip=0.001, color=(0.24, 0.16, 0.10))
+
+shot = hero
+  | animate(name="vfx_run", duration=0.80, fps=30, loop=true)
+  | run_cycle(speed=2.6, stride=1.10)
+  | cloth_sim(wind=(-1.8, 0.2, 0.0), gust=0.55, substeps=6, iterations=5)
+  | shutter(subframes=3, open=-0.25, close=0.25)
+  | lint(swept_collision=false)

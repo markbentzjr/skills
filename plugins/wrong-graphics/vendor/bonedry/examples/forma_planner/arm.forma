@@ -1,0 +1,23 @@
+// Forma-Pipe 4-DOF Desktop Robot Arm + Static Obstacle Pillar (Z-up, meters, scene=true)
+base = cyl(0.14, 0.08, segs=24, z0=0.0)
+  | mat("titanium", color=(0.24, 0.27, 0.33), metallic=0.85, roughness=0.30)
+
+turret = cyl(0.085, 0.11, segs=24, z0=0.082)
+  | add(box(0.09, 0.10, 0.08, at=(0, 0, 0.195)))
+  | mat("slate", color=(0.36, 0.40, 0.46), metallic=0.75, roughness=0.35)
+
+upper_arm = box(0.068, 0.064, 0.28, at=(0, 0, 0.34))
+  | bevel(vertical, 0.012, segs=2)
+  | add(cyl(0.036, 0.072, segs=20, axis=y, at=(0, 0, 0.48)))
+  | mat("amber_alloy", color=(0.92, 0.56, 0.12), metallic=0.45, roughness=0.32)
+
+forearm = box(0.26, 0.052, 0.052, at=(0.13, 0, 0.48))
+  | bevel(sharp, 0.006, segs=1)
+  | mat("teal_alloy", color=(0.14, 0.66, 0.74), metallic=0.65, roughness=0.28)
+
+wrist_tool = box(0.11, 0.044, 0.040, at=(0.315, 0, 0.48))
+  | add(cyl(0.014, 0.055, segs=16, axis=x, at=(0.38, 0, 0.48)))
+  | mat("chrome_tip", color=(0.88, 0.90, 0.94), metallic=0.85, roughness=0.22)
+
+pillar = cyl(0.048, 0.38, segs=20, z0=0.0, at=(0.20, 0.22, 0.0))
+  | mat("hazard_red", color=(0.86, 0.22, 0.20), metallic=0.20, roughness=0.45)

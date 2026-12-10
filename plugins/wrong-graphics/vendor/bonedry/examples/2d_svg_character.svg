@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Flowing scarf using smooth cubic (C/S) and quadratic (Q/T) Béziers -->
+  <g fill="#d94538" stroke="#221818" stroke-width="2.5">
+    <path id="scarf_mesh" d="M 105 92 C 85 96, 62 112, 54 134 S 40 176, 52 192 Q 66 202, 78 188 T 94 148 L 116 106 Z"/>
+  </g>
+  <!-- Armored torso + domed helmet using elliptical arcs (A) and <g> style inheritance -->
+  <g fill="#3b78b8" stroke="#182230" stroke-width="2.5">
+    <path id="torso_hull" d="M 96 90 L 144 90 A 14 14 0 0 1 158 104 L 152 162 A 24 18 0 0 1 88 162 L 82 104 A 14 14 0 0 1 96 90 Z"/>
+  </g>
+  <g fill="#e8b84b" stroke="#182230" stroke-width="2.5">
+    <path id="helmet_dome" d="M 94 74 A 26 26 0 0 1 146 74 L 146 88 L 94 88 Z"/>
+  </g>
+  <!-- Articulated arm sleeves -->
+  <g fill="#4ca674" stroke="#182230" stroke-width="2.2">
+    <rect id="arm_upper" x="148" y="96" width="44" height="18"/>
+    <rect id="arm_fore" x="188" y="98" width="38" height="14"/>
+  </g>
+</svg>

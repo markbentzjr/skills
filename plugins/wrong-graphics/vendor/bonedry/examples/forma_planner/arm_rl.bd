@@ -1,0 +1,26 @@
+// BoneDry-Pipe: Rig the Forma 4-DOF Desktop Robot Arm + Static Obstacle Pillar
+// Works directly with Forma Goal Planner (`load("${arm_cad}")`) or standalone CLI.
+asm = load("arm.glb")
+
+rig = asm | rig_from_parts(root="base", name="forma_arm_4dof", density=2700)
+  | joint("j_yaw",      parent="base",      child="turret",     type="hinge", anchor=(0, 0, 0.082), axis=(0, 0, 1), range=(-160, 160), damping=0.25)
+  | joint("j_shoulder", parent="turret",    child="upper_arm",  type="hinge", anchor=(0, 0, 0.200), axis=(0, 1, 0), range=(-65, 85),   damping=0.25)
+  | joint("j_elbow",    parent="upper_arm", child="forearm",    type="hinge", anchor=(0, 0, 0.480), axis=(0, 1, 0), range=(-110, 95),  damping=0.20)
+  | joint("j_wrist",    parent="forearm",   child="wrist_tool", type="hinge", anchor=(0.26, 0, 0.480), axis=(0, 1, 0), range=(-110, 110), damping=0.15)
+  | joint("j_pillar",   parent="base",      child="pillar",     type="fixed", anchor=(0.20, 0.22, 0.04))
+
+// Procedural warm-up sweep -> Bollo quintic inertialized blend into PPO RL reach policy -> smooth park
+clip = rig | animate(name="arm_proc_to_rl", duration=0.8, fps=30, loop=false)
+  | actuate("j_yaw", from=0, to=-28, ease="smoothstep")
+  | actuate("j_shoulder", from=0, to=12, ease="smoothstep")
+  | policy_blend(
+      policy="../policies/forma_arm_reach_ppo.bdpol.json",
+      duration=6.0,
+      blend=0.25,
+      seed=42,
+      end_effector="wrist_tool",
+      targets=[(0.30, -0.22, 0.44), (0.08, 0.34, 0.48), (-0.22, 0.24, 0.44)],
+      return_home=true,
+      label="Forma Arm RL"
+    )
+  | lint(swept_collision=true, ldlj=false)

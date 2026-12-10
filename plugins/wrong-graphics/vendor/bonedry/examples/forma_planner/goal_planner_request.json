@@ -1,0 +1,57 @@
+{
+  "goals": ["arm_cad", "arm_rl", "arm_telemetry"],
+  "inputs": {
+    "arm_policy": {
+      "path": "examples/policies/forma_arm_reach_ppo.bdpol.json",
+      "kind": "policy"
+    }
+  },
+  "products": {
+    "arm_cad": {
+      "engine": "forma",
+      "kind": "cad",
+      "code": "base = cyl(0.14, 0.08, segs=24, z0=0.0) | mat(\"titanium\", color=(0.24, 0.27, 0.33), metallic=0.85, roughness=0.30)\nturret = cyl(0.085, 0.11, segs=24, z0=0.082) | add(box(0.09, 0.10, 0.08, at=(0, 0, 0.195))) | mat(\"slate\", color=(0.36, 0.40, 0.46), metallic=0.75, roughness=0.35)\nupper_arm = box(0.068, 0.064, 0.28, at=(0, 0, 0.34)) | bevel(vertical, 0.012, segs=2) | add(cyl(0.036, 0.072, segs=20, axis=y, at=(0, 0, 0.48))) | mat(\"amber_alloy\", color=(0.92, 0.56, 0.12), metallic=0.45, roughness=0.32)\nforearm = box(0.26, 0.052, 0.052, at=(0.13, 0, 0.48)) | bevel(sharp, 0.006, segs=1) | mat(\"teal_alloy\", color=(0.14, 0.66, 0.74), metallic=0.65, roughness=0.28)\nwrist_tool = box(0.11, 0.044, 0.040, at=(0.315, 0, 0.48)) | add(cyl(0.014, 0.055, segs=16, axis=x, at=(0.38, 0, 0.48))) | mat(\"chrome_tip\", color=(0.88, 0.90, 0.94), metallic=0.85, roughness=0.22)\npillar = cyl(0.048, 0.38, segs=20, z0=0.0, at=(0.20, 0.22, 0.0)) | mat(\"hazard_red\", color=(0.86, 0.22, 0.20), metallic=0.20, roughness=0.45)",
+      "output": "arm.glb"
+    },
+    "arm_conditioned": {
+      "engine": "hullyeah",
+      "kind": "conditioned",
+      "requires": {"arm_cad": "cad"},
+      "code": "asset = load(\"${arm_cad}\") | weld(preserve_parts=true) | fix_normals() | uv_pack() | decompose(per_part=true, max_hulls=6)",
+      "output": "arm_conditioned.glb"
+    },
+    "arm_rl": [
+      {
+        "engine": "bonedry",
+        "kind": "animated",
+        "requires": {"arm_conditioned": "conditioned", "arm_policy": "policy"},
+        "code": "asm = load(\"${arm_conditioned}\")\nrig = asm | rig_from_parts(root=\"base\", name=\"forma_arm_4dof\", density=2700)\n  | joint(\"j_yaw\", parent=\"base\", child=\"turret\", type=\"hinge\", anchor=(0, 0, 0.082), axis=(0, 0, 1), range=(-160, 160), damping=0.25)\n  | joint(\"j_shoulder\", parent=\"turret\", child=\"upper_arm\", type=\"hinge\", anchor=(0, 0, 0.200), axis=(0, 1, 0), range=(-65, 85), damping=0.25)\n  | joint(\"j_elbow\", parent=\"upper_arm\", child=\"forearm\", type=\"hinge\", anchor=(0, 0, 0.480), axis=(0, 1, 0), range=(-110, 95), damping=0.20)\n  | joint(\"j_wrist\", parent=\"forearm\", child=\"wrist_tool\", type=\"hinge\", anchor=(0.26, 0, 0.480), axis=(0, 1, 0), range=(-110, 110), damping=0.15)\n  | joint(\"j_pillar\", parent=\"base\", child=\"pillar\", type=\"fixed\", anchor=(0.20, 0.22, 0.04))\nclip = rig | animate(name=\"arm_proc_to_rl\", duration=0.8, fps=30, loop=false)\n  | actuate(\"j_yaw\", from=0, to=-28, ease=\"smoothstep\")\n  | actuate(\"j_shoulder\", from=0, to=12, ease=\"smoothstep\")\n  | policy_blend(policy=\"${arm_policy}\", duration=6.0, blend=0.25, seed=42, end_effector=\"wrist_tool\", targets=[(0.30, -0.22, 0.44), (0.08, 0.34, 0.48), (-0.22, 0.24, 0.44)], return_home=true, label=\"Forma Arm RL\")\n  | lint(swept_collision=true, ldlj=false)",
+        "output": {
+          "motion": "arm_rl.glb",
+          "env": "arm.puffer.py",
+          "mjcf": "arm.mjcf",
+          "usd": "arm.usda"
+        }
+      },
+      {
+        "engine": "bonedry",
+        "kind": "animated",
+        "requires": {"arm_cad": "cad", "arm_policy": "policy"},
+        "code": "asm = load(\"${arm_cad}\")\nrig = asm | rig_from_parts(root=\"base\", name=\"forma_arm_4dof\", density=2700)\n  | joint(\"j_yaw\", parent=\"base\", child=\"turret\", type=\"hinge\", anchor=(0, 0, 0.082), axis=(0, 0, 1), range=(-160, 160), damping=0.25)\n  | joint(\"j_shoulder\", parent=\"turret\", child=\"upper_arm\", type=\"hinge\", anchor=(0, 0, 0.200), axis=(0, 1, 0), range=(-65, 85), damping=0.25)\n  | joint(\"j_elbow\", parent=\"upper_arm\", child=\"forearm\", type=\"hinge\", anchor=(0, 0, 0.480), axis=(0, 1, 0), range=(-110, 95), damping=0.20)\n  | joint(\"j_wrist\", parent=\"forearm\", child=\"wrist_tool\", type=\"hinge\", anchor=(0.26, 0, 0.480), axis=(0, 1, 0), range=(-110, 110), damping=0.15)\n  | joint(\"j_pillar\", parent=\"base\", child=\"pillar\", type=\"fixed\", anchor=(0.20, 0.22, 0.04))\nclip = rig | animate(name=\"arm_proc_to_rl\", duration=0.8, fps=30, loop=false)\n  | actuate(\"j_yaw\", from=0, to=-28, ease=\"smoothstep\")\n  | actuate(\"j_shoulder\", from=0, to=12, ease=\"smoothstep\")\n  | policy_blend(policy=\"${arm_policy}\", duration=6.0, blend=0.25, seed=42, end_effector=\"wrist_tool\", targets=[(0.30, -0.22, 0.44), (0.08, 0.34, 0.48), (-0.22, 0.24, 0.44)], return_home=true, label=\"Forma Arm RL\")\n  | lint(swept_collision=true, ldlj=false)",
+        "output": {
+          "motion": "arm_rl.glb",
+          "env": "arm.puffer.py",
+          "mjcf": "arm.mjcf",
+          "usd": "arm.usda"
+        }
+      }
+    ],
+    "arm_telemetry": {
+      "engine": "bonedry",
+      "requires": {"arm_cad": "cad", "arm_policy": "policy"},
+      "code": "asm = load(\"${arm_cad}\")\nrig = asm | rig_from_parts(root=\"base\", name=\"forma_arm_4dof\", density=2700)\n  | joint(\"j_yaw\", parent=\"base\", child=\"turret\", type=\"hinge\", anchor=(0, 0, 0.082), axis=(0, 0, 1), range=(-160, 160), damping=0.25)\n  | joint(\"j_shoulder\", parent=\"turret\", child=\"upper_arm\", type=\"hinge\", anchor=(0, 0, 0.200), axis=(0, 1, 0), range=(-65, 85), damping=0.25)\n  | joint(\"j_elbow\", parent=\"upper_arm\", child=\"forearm\", type=\"hinge\", anchor=(0, 0, 0.480), axis=(0, 1, 0), range=(-110, 95), damping=0.20)\n  | joint(\"j_wrist\", parent=\"forearm\", child=\"wrist_tool\", type=\"hinge\", anchor=(0.26, 0, 0.480), axis=(0, 1, 0), range=(-110, 110), damping=0.15)\n  | joint(\"j_pillar\", parent=\"base\", child=\"pillar\", type=\"fixed\", anchor=(0.20, 0.22, 0.04))\nclip = rig | animate(name=\"arm_proc_to_rl\", duration=0.8, fps=30, loop=false)\n  | actuate(\"j_yaw\", from=0, to=-28, ease=\"smoothstep\")\n  | actuate(\"j_shoulder\", from=0, to=12, ease=\"smoothstep\")\n  | policy_blend(policy=\"${arm_policy}\", duration=6.0, blend=0.25, seed=42, end_effector=\"wrist_tool\", targets=[(0.30, -0.22, 0.44), (0.08, 0.34, 0.48), (-0.22, 0.24, 0.44)], return_home=true, label=\"Forma Arm RL\")\n  | lint(swept_collision=true, ldlj=false)",
+      "output": "arm.telemetry.png",
+      "png_size": [1920, 1540]
+    }
+  }
+}

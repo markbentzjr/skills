@@ -1,0 +1,7 @@
+// 2D Buggy with spring-damped Wheel suspension rolling across ground under drive motor
+rig = car_2d("buggy_2d")
+
+clip = rig
+  | animate(name="drive_2d", duration=2.0, fps=60, loop=false)
+  | simulate_2d(substeps=12, drive="wheels", speed=-10.0)
+  | lint(swept_collision=false)

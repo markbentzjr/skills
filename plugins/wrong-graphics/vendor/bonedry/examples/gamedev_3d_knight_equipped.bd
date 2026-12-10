@@ -1,0 +1,47 @@
+// 3D Knight Equipped with Two-Handed Greatsword, Look-At IK, Traversal Pack & Engine State Machine
+rig = biped_rig("knight_3d", res=28, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, 0.25), rot=(0, 75, 0))
+  | equip("greatsword", socket="weapon_R", scale=1.0)
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.68, length=0.92, cols=6, rows=8, color=(0.74, 0.16, 0.18))
+
+slash = rig
+  | animate(name="slash", duration=0.72, fps=30, loop=false)
+  | swing_attack(arm="right", damage=40)
+  | two_hand_grip(arm="left")
+  | look_at(target=(2.2, 0.3, 1.5), weight=0.6)
+  | cloth_sim(wind=(-1.4, 0.15, 0.0), gust=0.55, substeps=6, iterations=5)
+
+idle = rig
+  | animate(name="idle", duration=1.4, fps=30, loop=true)
+  | idle_breathe(amp=1.0)
+  | two_hand_grip(arm="left")
+  | cloth_sim(wind=(-0.3, 0.0, 0.0), gust=0.2, substeps=6, iterations=5)
+
+jump = rig
+  | animate(name="jump", duration=0.75, fps=30, loop=false)
+  | jump_arc(height=0.65, forward=0.60)
+  | cloth_sim(wind=(-1.0, 0.0, -0.4), gust=0.35, substeps=6, iterations=5)
+
+dodge = rig
+  | animate(name="dodge_roll", duration=0.65, fps=30, loop=false)
+  | dodge_roll(dir=(1, 0, 0), distance=1.35)
+
+crouch = rig
+  | animate(name="crouch_walk", duration=0.9, fps=30, loop=true)
+  | crouch_walk(speed=0.75, stride=0.55)
+
+pack = pack_clips([slash, idle, jump, dodge, crouch])
+  | state_machine(
+      name="KnightSM",
+      entry="idle",
+      transitions=[
+        ("idle", "slash", 0.12, "attack_pressed"),
+        ("slash", "idle", 0.18, "", 0.90),
+        ("idle", "jump", 0.10, "jump_pressed"),
+        ("jump", "idle", 0.15, "is_on_floor"),
+        ("idle", "dodge_roll", 0.08, "dodge_pressed"),
+        ("dodge_roll", "idle", 0.14, "", 0.92),
+        ("idle", "crouch_walk", 0.16, "is_crouching")
+      ]
+    )
+  | lint(swept_collision=false)

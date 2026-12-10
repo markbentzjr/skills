@@ -1,0 +1,233 @@
+{
+  "system": {
+    "os": "Darwin 24.6.0",
+    "arch": "arm64",
+    "python": "3.13.1",
+    "blender": "5.3.0"
+  },
+  "footprint": {
+    "blender_app_mb": 952.69,
+    "bonedry_native_mb": 1.03,
+    "bonedry_wasm_kb": 864.7
+  },
+  "t2_head_to_head": {
+    "bonedry_native": {
+      "median_ms": 20.8,
+      "min_ms": 15.27,
+      "max_ms": 248.8,
+      "peak_rss_mb": 3.41,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.2e-05,
+        "loop_dp_m": 9e-06,
+        "loop_dr_deg": 0.006,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      }
+    },
+    "bonedry_wasm": {
+      "median_ms": 58.78,
+      "min_ms": 57.89,
+      "max_ms": 59.95,
+      "peak_rss_mb": 56.84,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.3e-05,
+        "loop_dp_m": 3e-06,
+        "loop_dr_deg": 0.003,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      }
+    },
+    "python_trimesh_scipy": {
+      "median_ms": 535.82,
+      "min_ms": 532.5,
+      "max_ms": 590.64,
+      "peak_rss_mb": 95.83,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 0.0,
+        "arm_lock_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      }
+    },
+    "blender_bpy": {
+      "median_ms": 824.35,
+      "min_ms": 820.72,
+      "max_ms": 1442.22,
+      "peak_rss_mb": 235.89,
+      "runs": 3,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 0.0,
+        "arm_lock_err_m": 0.0,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 5
+      }
+    }
+  },
+  "bonedry_suite": {
+    "T1_four_bar": {
+      "median_ms": 12.51,
+      "min_ms": 12.06,
+      "max_ms": 13.66,
+      "peak_rss_mb": 2.58,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "ground_disp_m": 0.0,
+        "crank_swept_deg": 359.88,
+        "rocker_amp_deg": 48.58,
+        "max_pin_c_err_m": 1.7e-05,
+        "max_pin_b_err_m": 3.4e-05,
+        "loop_dp_m": 0.000179,
+        "loop_dr_deg": 0.12,
+        "quat_flips": 0
+      }
+    },
+    "T2_forma_gearbox": {
+      "median_ms": 14.53,
+      "min_ms": 14.2,
+      "max_ms": 15.05,
+      "peak_rss_mb": 3.69,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "drive_total_deg": 360.0,
+        "max_gear_ratio_err_deg": 0.0,
+        "pinion_axis_drift_m": 1e-06,
+        "arm_lock_err_m": 1.2e-05,
+        "loop_dp_m": 9e-06,
+        "loop_dr_deg": 0.006,
+        "mass_rel_err": 0.0,
+        "urdf_ok": true,
+        "quat_flips": 0
+      }
+    },
+    "T3_ik_robot_arm": {
+      "median_ms": 6.69,
+      "min_ms": 6.2,
+      "max_ms": 7.24,
+      "peak_rss_mb": 2.33,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "base_disp_m": 0.0,
+        "waypoint_errs_m": [
+          0.0017,
+          0.00859,
+          0.00976
+        ],
+        "max_wp_err_m": 0.00976,
+        "max_joint_gap_m": 0.003002,
+        "loop_dp_m": 0.0,
+        "quat_flips": 0
+      }
+    },
+    "T4_swept_ccd": {
+      "median_ms": 7.92,
+      "min_ms": 7.73,
+      "max_ms": 8.47,
+      "peak_rss_mb": 2.42,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "post_ok": true,
+        "arm_ok": true,
+        "arm_swept_deg": 60.0,
+        "collided": false,
+        "min_gap_m": 0.11,
+        "quat_flips": 0
+      }
+    },
+    "T5_biped_gvb_walk": {
+      "median_ms": 40.99,
+      "min_ms": 40.61,
+      "max_ms": 41.7,
+      "peak_rss_mb": 5.2,
+      "runs": 5,
+      "oracle": {
+        "pass": true,
+        "joint_count": 16,
+        "weights_normalized": true,
+        "max_joint_motion_m": 0.3289,
+        "loop_dp_m": 0.0,
+        "loop_dr_deg": 0.0,
+        "quat_flips": 0
+      }
+    }
+  },
+  "inertia_accuracy": {
+    "parts": {
+      "pinion_gear": {
+        "bonedry_mass_kg": 0.401549,
+        "trimesh_mass_kg": 0.401549,
+        "mass_rel_err": 1.14e-06,
+        "principal_inertia_rel_err": 9.96e-06
+      },
+      "output_arm": {
+        "bonedry_mass_kg": 0.330574,
+        "trimesh_mass_kg": 0.330574,
+        "mass_rel_err": 1.26e-06,
+        "principal_inertia_rel_err": 4.093e-05
+      },
+      "drive_gear": {
+        "bonedry_mass_kg": 1.812904,
+        "trimesh_mass_kg": 1.812904,
+        "mass_rel_err": 8e-08,
+        "principal_inertia_rel_err": 6e-07
+      },
+      "base": {
+        "bonedry_mass_kg": 9.148519,
+        "trimesh_mass_kg": 9.148519,
+        "mass_rel_err": 1e-08,
+        "principal_inertia_rel_err": 6e-08
+      }
+    },
+    "max_mass_rel_err": 1.26e-06,
+    "max_principal_inertia_rel_err": 4.093e-05
+  },
+  "token_budgets": {
+    "tokenizer": "o200k_base",
+    "bonedry_spec_tokens": 1118,
+    "bonedry_gbnf_tokens": 337,
+    "bonedry_mcp_tools_list_tokens": 283,
+    "t2_bonedry_script_tokens": 230,
+    "t2_blender_script_tokens": 964,
+    "t2_python_script_tokens": 1552
+  },
+  "headline_ratios": {
+    "speedup_vs_blender": 39.6,
+    "speedup_vs_python": 25.8,
+    "memory_reduction_vs_blender": 69.2,
+    "memory_reduction_vs_python": 28.1,
+    "binary_reduction_vs_blender": 924.9
+  }
+}

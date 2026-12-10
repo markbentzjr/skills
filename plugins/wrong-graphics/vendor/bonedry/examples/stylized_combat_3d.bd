@@ -1,0 +1,17 @@
+// Stylized Indie/AAA Combat Feel: Stepped On-2s (12 fps) + Volume-Preserving Squash & Stretch + Hitstop + Jiggle Bone
+hero = biped_rig("stylized_hero", res=24, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, 0.25), rot=(0, 75, 0))
+  | equip("greatsword", socket="weapon_R", scale=1.0)
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.88, cols=6, rows=8, color=(0.76, 0.16, 0.18))
+
+stylized_slash = hero
+  | animate(name="stylized_slash", duration=0.80, fps=30, loop=false)
+  | swing_attack(arm="right", damage=45)
+  | two_hand_grip(arm="left")
+  | foot_lock(thresh=0.06)
+  | jiggle_bone("chest", stiffness=70, damping=5.0, amp=0.4)
+  | squash_stretch(amount=0.22, at=0.26, window=0.20)
+  | hitstop(at=0.26, frames=3, shake=0.015)
+  | stepped(fps=12, keep_root_smooth=true)
+  | cloth_sim(wind=(-1.4, 0.1, 0.0), gust=0.5, substeps=6, iterations=5)
+  | lint(swept_collision=false)

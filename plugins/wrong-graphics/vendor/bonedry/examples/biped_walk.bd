@@ -1,0 +1,7 @@
+// Organic Geodesic Voxel skinned biped with CoR deformation & Overgrowth stride-wheel walk cycle
+rig = biped_rig("hero", res=36, stiffness=0.55, cor=true, mode="cor")
+
+clip = rig
+  | animate(name="walk", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.35, stride=0.68, step_height=0.11, bounce=0.04)
+  | lint(swept_collision=false, foot_slide=true, skin_collapse=true)

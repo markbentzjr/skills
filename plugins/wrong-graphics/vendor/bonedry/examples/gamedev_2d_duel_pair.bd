@@ -1,0 +1,37 @@
+// 2D Synced Duel: Custom-Equipped Katana Hero (XPBD ponytail + blink + lip-sync + foot_lock) vs Facing-Left Enemy Ragdoll Collapse!
+weapon_asm = assembly_2d()
+  | part_rect("custom_katana", size=(0.95, 0.048), at=(0.42, 0.0), z_order=6, color=(0.86, 0.90, 0.96))
+
+hero = biped_2d("hero_2d", height=1.75)
+  | socket("weapon_R", parent="forearm_R", at=(0.24, 0.0), angle=12)
+  | equip("custom_katana", socket="weapon_R", scale=1.0, z_order=6)
+  | cloth_hair("ponytail", attach="head", width=0.14, length=0.42, cols=3, rows=6, z_order=1, color=(0.24, 0.16, 0.10))
+
+hero_slash = hero
+  | animate(name="hero_slash", duration=0.72, fps=30, loop=false)
+  | swing_attack(arm="right", damage=40)
+  | foot_lock(thresh=0.06)
+  | blink_cycle(interval=0.55, duration=0.14, phase=0.25)
+  | lip_sync("Strike!", at=0.04, cps=12)
+  | cloth_sim(wind=(-1.4, 0.0), gust=0.55, substeps=8, iterations=6)
+
+enemy = biped_2d("enemy_2d", height=1.75)
+  | socket("shield_L", parent="forearm_L", at=(0.22, 0.0))
+  | equip("shield", socket="shield_L", scale=0.95, z_order=6)
+
+enemy_fall = enemy
+  | animate(name="enemy_idle", duration=0.40, fps=30, loop=false)
+  | idle_breathe(amp=0.8)
+  | ragdoll_death(at=0.05, duration=0.75, impulse=(-2.8, 1.4), name="enemy_collapse_2d")
+
+duel = pair_scene(
+    hero_slash,
+    enemy_fall,
+    offset_a=(-0.62, 0.0),
+    flip_a=false,
+    offset_b=(0.74, 0.0),
+    flip_b=true,
+    sync_hitbox=true,
+    name="hero_vs_enemy_2d"
+  )
+  | lint(swept_collision=false)

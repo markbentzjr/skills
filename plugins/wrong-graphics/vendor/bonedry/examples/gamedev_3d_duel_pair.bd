@@ -1,0 +1,36 @@
+// 3D Two-Character Synced Duel: Greatsword Knight (cape + hair + lip_sync) vs Enemy Ragdoll Collapse synced to exact blade hitbox!
+knight = biped_rig("knight", res=24, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, 0.25), rot=(0, 75, 0))
+  | equip("greatsword", socket="weapon_R", scale=1.0)
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.90, cols=6, rows=8, color=(0.74, 0.16, 0.18))
+  | cloth_hair("hair", attach="head", width=0.14, length=0.40, cols=3, rows=6, color=(0.24, 0.16, 0.10))
+
+knight_slash = knight
+  | animate(name="knight_slash", duration=0.75, fps=30, loop=false)
+  | swing_attack(arm="right", damage=45)
+  | two_hand_grip(arm="left")
+  | foot_lock(thresh=0.06)
+  | blink_cycle(interval=2.0, duration=0.16, phase=0.2)
+  | lip_sync("For honor!", at=0.04, cps=14)
+  | cloth_sim(wind=(-1.4, 0.1, 0.0), gust=0.5, substeps=6, iterations=5)
+
+enemy = biped_rig("enemy", res=24, stiffness=0.55, cor=true, mode="cor")
+  | socket("off_L", parent="forearm_L", at=(0.0, 0.0, 0.22))
+  | equip("shield", socket="off_L", scale=0.95)
+
+enemy_fall = enemy
+  | animate(name="enemy_idle", duration=0.45, fps=30, loop=false)
+  | idle_breathe(amp=0.8)
+  | ragdoll_death(at=0.05, duration=0.80, impulse=(-3.0, 0.25, 1.5), name="enemy_collapse")
+
+duel = pair_scene(
+    knight_slash,
+    enemy_fall,
+    offset_a=(-0.62, 0.0, 0.0),
+    yaw_a=0,
+    offset_b=(0.72, 0.0, 0.0),
+    yaw_b=180,
+    sync_hitbox=true,
+    name="knight_vs_enemy_3d"
+  )
+  | lint(swept_collision=false)

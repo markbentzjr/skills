@@ -1,0 +1,5 @@
+# Rust build artifacts inside vendored engines (rebuild with `cargo build --release`)
+plugins/wrong-graphics/vendor/*/target/
+
+# Gateway runtime output/cache
+plugins/wrong-graphics/output/

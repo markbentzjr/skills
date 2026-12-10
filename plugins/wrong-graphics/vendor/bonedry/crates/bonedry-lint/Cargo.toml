@@ -1,0 +1,14 @@
+[package]
+name = "bonedry-lint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-bind = { workspace = true }
+bonedry-solve = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+bonedry-bind = { workspace = true }

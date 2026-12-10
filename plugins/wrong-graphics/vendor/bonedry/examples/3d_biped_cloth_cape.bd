@@ -1,0 +1,10 @@
+// 3D Organic GVB + CoR biped walking with a genuine 3D XPBD cloth cape
+// (stretch + bending constraints, wind + travel slipstream, and body capsule collision)
+rig = biped_rig("hero_cloth", res=32, stiffness=0.55, cor=true, mode="cor")
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.95, cols=7, rows=10, material="cape", color=(0.78, 0.16, 0.18))
+
+clip = rig
+  | animate(name="walk_cape_3d", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=0.95, stride=0.90, step_height=0.09, bounce=0.025)
+  | cloth_sim(wind=(-1.4, 0.2, 0.0), gust=0.55, substeps=8, iterations=6, collide_body=true)
+  | lint(swept_collision=false, foot_slide=true, skin_collapse=true)

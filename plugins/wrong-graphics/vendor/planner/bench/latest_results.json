@@ -1,0 +1,42 @@
+[
+  {
+    "workload": "8-Node All-6-Engine DAG (Clipen -> Sculta -> Hullyeah + BoneDry + Rootcause -> 2x Jolteon)",
+    "plan_only_new_ms": 0.288,
+    "plan_only_cached_ms": 0.243,
+    "sequential_cold_ms": 149.45,
+    "parallel_fresh_ms": 108.05,
+    "parallel_pooled_ms": 104.86,
+    "warm_stat_hit_ms": 0.379,
+    "speedup_parallel": 1.38,
+    "speedup_parallel_pooled": 1.43,
+    "pooled_series_ms": [
+      94.43,
+      146.36,
+      109.4,
+      117.35,
+      85.61,
+      78.37,
+      104.86
+    ]
+  },
+  {
+    "workload": "7-Node CAD Studio DAG (4x Sculta -> 3x Jolteon 128x128)",
+    "plan_only_new_ms": 0.251,
+    "plan_only_cached_ms": 0.168,
+    "sequential_cold_ms": 83.68,
+    "parallel_fresh_ms": 50.62,
+    "parallel_pooled_ms": 22.94,
+    "warm_stat_hit_ms": 0.298,
+    "speedup_parallel": 1.65,
+    "speedup_parallel_pooled": 3.65,
+    "pooled_series_ms": [
+      21.93,
+      22.94,
+      48.16,
+      24.07,
+      62.94,
+      19.9,
+      19.84
+    ]
+  }
+]

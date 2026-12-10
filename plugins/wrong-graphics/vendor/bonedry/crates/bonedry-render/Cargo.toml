@@ -1,0 +1,12 @@
+[package]
+name = "bonedry-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-bind = { workspace = true }
+bonedry-motion = { workspace = true }
+miniz_oxide = { workspace = true }
+serde_json = { workspace = true }

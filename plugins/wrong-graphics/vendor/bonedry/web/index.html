@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BoneDry — Pure-Rust WASM Rigging &amp; Kinematics Playground</title>
+  <style>
+    @font-face {
+      font-family: "OpenMono";
+      src: url("./fonts/OpenMono-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "OpenMono";
+      src: url("./fonts/OpenMono-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "OpenMono";
+      src: url("./fonts/OpenMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "OpenMono";
+      src: url("./fonts/OpenMono-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #060607;
+      --surface-1: #0b0b0d;
+      --surface-2: #111114;
+      --surface-3: #18191e;
+      --border: #202126;
+      --border-strong: #34363e;
+      --text: #f2f3f5;
+      --text-secondary: #a2a6ae;
+      --text-muted: #6a6e78;
+      --accent: #eea84c;
+      --accent-hover: #f5b762;
+      --accent-ink: #08080a;
+      --mint: #6ed68a;
+      --teal: #7cc6e0;
+      --coral: #ee5e56;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --mono: "OpenMono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background: rgba(240, 164, 72, 0.28);
+      color: var(--text);
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); background-clip: content-box; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+
+    .wasm-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background-color 180ms ease;
+    }
+    .status-dot.ready { background: var(--mint); }
+    .status-dot.error { background: var(--coral); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button, label.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    select {
+      padding-right: 28px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8b5cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    button:active:not(:disabled),
+    label.btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      select:hover,
+      button:hover:not(:disabled),
+      label.btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-3);
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(13, 16, 22, 0.22);
+      color: inherit;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(360px, 44%) 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+      .pane { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+    .pane:last-child { border-right: none; }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pane-head-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Code editor with synchronized line-number gutter */
+    .editor-shell {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      flex: 1;
+      min-height: 360px;
+      background: #08080a;
+      overflow: hidden;
+    }
+
+    .gutter {
+      padding: 16px 8px 16px 0;
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #464952;
+      background: #060607;
+      border-right: 1px solid #18191e;
+      user-select: none;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    textarea#editor {
+      width: 100%;
+      height: 100%;
+      resize: none;
+      border: none;
+      outline: none;
+      padding: 16px;
+      background: transparent;
+      color: #e2e9f7;
+      caret-color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .workspace {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: auto;
+    }
+
+    .viewport-stage {
+      position: relative;
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      aspect-ratio: 16 / 6.3;
+    }
+
+    .viewport-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      transition: opacity 180ms var(--ease-out), filter 180ms var(--ease-out);
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+    }
+
+    .view-tab {
+      height: 24px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .view-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .viewport-stage img.swapping {
+      opacity: 0.72;
+      filter: blur(2px);
+    }
+
+    .live3d-wrap {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      gap: 8px;
+    }
+    .live3d-wrap.active { display: flex; }
+    canvas#preview3d {
+      width: 100%;
+      flex: 1;
+      min-height: 220px;
+      border-radius: 6px;
+      background: #0b0e15;
+      cursor: grab;
+      display: block;
+    }
+    canvas#preview3d:active { cursor: grabbing; }
+    .live3d-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .live3d-bar button, .live3d-bar select {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+    .live3d-bar select { padding-right: 24px; }
+    .live3d-bar input[type="range"] {
+      flex: 1;
+      min-width: 110px;
+      accent-color: var(--accent);
+    }
+
+    /* Telemetry strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric.ok .metric-value { color: var(--mint); }
+    .metric.warn .metric-value { color: var(--accent); }
+    .metric.err .metric-value { color: var(--coral); }
+
+    /* Export bar */
+    .export-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .export-btn {
+      height: 31px;
+      padding: 0 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 7px;
+      color: var(--text-secondary);
+    }
+
+    .export-btn svg {
+      color: var(--text-muted);
+      transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .export-btn:hover:not(:disabled) { color: var(--text); }
+      .export-btn:hover:not(:disabled) svg { color: var(--accent); }
+    }
+
+    /* Collapsible telemetry JSON */
+    details.json-drawer {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    details.json-drawer summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    details.json-drawer summary::-webkit-details-marker { display: none; }
+
+    pre#console {
+      margin: 0;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: #0b0e15;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Full-window GLB drag-and-drop overlay */
+    .drop-overlay {
+      position: fixed;
+      inset: 14px;
+      z-index: 40;
+      border-radius: 14px;
+      border: 2px dashed var(--teal);
+      background: rgba(10, 13, 19, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.98);
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .drop-overlay.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .drop-overlay p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .drop-overlay span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal);
+    }
+
+    /* Interruptible Sonner-style toast */
+    .toast-region {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      font-size: 13px;
+      color: var(--text);
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    @starting-style {
+      .toast {
+        opacity: 0;
+        transform: translateY(100%) scale(0.96);
+      }
+    }
+
+    .toast.leaving {
+      opacity: 0;
+      transform: translateY(40%) scale(0.97);
+    }
+
+    .toast-mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    input[type="file"] { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      button:active:not(:disabled),
+      label.btn:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="24" height="18" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <path d="M4 14L11 5L19 14L24 7" stroke="#58d4c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="4" cy="14" r="2.6" fill="#0a0d13" stroke="#f0a448" stroke-width="1.8" />
+          <circle cx="11" cy="5" r="2.4" fill="#0a0d13" stroke="#58d4c4" stroke-width="1.8" />
+          <circle cx="19" cy="14" r="2.4" fill="#0a0d13" stroke="#58d4c4" stroke-width="1.8" />
+          <circle cx="24" cy="7" r="2.6" fill="#0a0d13" stroke="#7ae08c" stroke-width="1.8" />
+        </svg>
+        <h1>BONEDRY</h1>
+      </div>
+      <div class="wasm-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="wasmStatus">Loading WASM kernel…</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <select id="presetSelect" aria-label="Select rigging preset">
+        <optgroup label="2D Physics, IK &amp; Gamedev">
+          <option value="d2_duel">2D Synced Duel (Katana + Hair + Lip-Sync vs Ragdoll)</option>
+          <option value="d2_knight">2D Greatsword Knight (Equip + 2-Hand IK + State Machine)</option>
+          <option value="d2_combat">2D Combat Character Pack (4 Clips + Hitbox &amp; Smear)</option>
+          <option value="d2_biped">2D Biped Walk + XPBD Cloth Cape</option>
+          <option value="d2_rope">2D XPBD Suspension Rope Bridge</option>
+          <option value="d2_four_bar">2D 4-Bar Closed-Loop XPBD</option>
+          <option value="d2_ragdoll">2D Ragdoll Physics Drop</option>
+          <option value="d2_ik_arm">2D SDLS IK Robotic Arm</option>
+          <option value="d2_car">2D Car Suspension &amp; Sloped Terrain</option>
+        </optgroup>
+        <optgroup label="3D Mechanical, Organic &amp; Gamedev">
+          <option value="four_bar" selected>3D 4-Bar Closed-Loop XPBD</option>
+          <option value="duel_3d">3D Synced Duel (Greatsword Knight vs Enemy Ragdoll)</option>
+          <option value="knight_3d">3D Greatsword Knight (Equip + 2-Hand IK + Cape + State Machine)</option>
+          <option value="wolf_3d">3D Quadruped Wolf (Gallop &amp; Trot Gait Pack)</option>
+          <option value="combat_3d">3D Combat Hero (Run + Slash Layer + Cape + 3 Clips)</option>
+          <option value="ik_arm">3D SDLS 3-DOF Robot Arm</option>
+          <option value="biped">3D Organic Biped Walk (GVB + CoR)</option>
+          <option value="biped_cloth">3D Biped Walk + XPBD Cloth Cape</option>
+          <option value="oak">3D RootCause Oak Wind Sway</option>
+          <option value="collision">3D Swept CCD Collision Lint</option>
+        </optgroup>
+      </select>
+
+      <label class="btn" title="Mount a Forma/Hullyeah .glb or 2D .svg vector asset">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        Mount .glb / .svg
+        <input id="glbUpload" type="file" accept=".glb,.svg" />
+      </label>
+
+      <button id="runBtn" class="primary" disabled>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        Run
+        <span class="kbd">⌘↵</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane" aria-label="BoneDry-Pipe script editor">
+      <div class="pane-head">
+        <span>BoneDry-Pipe Script</span>
+        <span class="pane-head-meta" id="mountedLabel">3D Z-up / 2D Y-up · meters · degrees · drop .glb or .svg anywhere</span>
+      </div>
+      <div class="editor-shell">
+        <div class="gutter" id="gutter" aria-hidden="true">1</div>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="BoneDry-Pipe code"></textarea>
+      </div>
+    </section>
+
+    <section class="pane" aria-label="Preview and export">
+      <div class="pane-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="previewTitle">8-Frame Contact Sheet</span>
+          <div class="view-tabs" id="viewTabs" style="display:none" role="tablist" aria-label="Preview mode">
+            <button type="button" class="view-tab active" data-view="png" role="tab" aria-selected="true">8-Frame .png</button>
+            <button type="button" class="view-tab" data-view="svg" role="tab" aria-selected="false">Live .anim.svg</button>
+            <button type="button" class="view-tab" data-view="3d" role="tab" aria-selected="false">Live 3D View</button>
+          </div>
+        </div>
+        <span class="pane-head-meta" id="timingLabel">Waiting for kernel…</span>
+      </div>
+
+      <div class="workspace">
+        <div class="viewport-stage">
+          <img id="previewImg" alt="8-frame BoneDry contact sheet preview" />
+          <img id="previewSvg" alt="Live animated 2D vector preview" style="display:none" />
+          <div class="live3d-wrap" id="live3dWrap">
+            <canvas id="preview3d" width="960" height="420"></canvas>
+            <div class="live3d-bar">
+              <button type="button" id="l3dPlay">Pause</button>
+              <select id="l3dClip" aria-label="3D animation clip"></select>
+              <input type="range" id="l3dScrub" min="0" max="1" step="0.002" value="0" />
+              <span id="l3dTime">0.00s</span>
+              <span style="color:var(--text-muted)">drag to orbit · wheel to zoom</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-grid" id="statsBar" aria-live="polite"></div>
+
+        <div class="export-row">
+          <div class="export-group" id="exportBar">
+            <button class="export-btn" data-ext="png" data-dim="both" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .png
+            </button>
+            <button class="export-btn" data-ext="anim.svg" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .anim.svg
+            </button>
+            <button class="export-btn" data-ext="spritesheet.png" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .spritesheet.png
+            </button>
+            <button class="export-btn" data-ext="spine.json" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .spine.json
+            </button>
+            <button class="export-btn" data-ext="godot2d.tscn" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .godot2d.tscn
+            </button>
+            <button class="export-btn" data-ext="unity2d.json" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .unity2d.json
+            </button>
+            <button class="export-btn" data-ext="bd2d.json" data-dim="2d" style="display:none" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .bd2d.json
+            </button>
+            <button class="export-btn" data-ext="glb" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .glb
+            </button>
+            <button class="export-btn" data-ext="mjcf" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .mjcf
+            </button>
+            <button class="export-btn" data-ext="urdf" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .urdf
+            </button>
+            <button class="export-btn" data-ext="usda" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .usda
+            </button>
+            <button class="export-btn" data-ext="ue.glb" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .ue.glb
+            </button>
+            <button class="export-btn" data-ext="godot.glb" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .godot.glb
+            </button>
+            <button class="export-btn" data-ext="godot.tscn" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .godot.tscn
+            </button>
+            <button class="export-btn" data-ext="unity.glb" data-dim="3d" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              .unity.glb
+            </button>
+          </div>
+        </div>
+
+        <details class="json-drawer" open>
+          <summary>
+            <span>Eval &amp; Lint Telemetry (JSON)</span>
+            <span class="pane-head-meta" id="lintSummaryMeta">—</span>
+          </summary>
+          <pre id="console">Initializing pure-Rust WebAssembly kernel…</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+    <p>Drop a 3D .glb assembly or 2D .svg vector file</p>
+    <span>UCX_* convex hulls &amp; SVG vector layers are imported automatically</span>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script type="module">
+    const PRESETS = {
+      d2_duel: `// 2D Synced Duel: Custom Katana Hero (XPBD ponytail + blink + lip-sync + foot_lock) vs Facing-Left Enemy Ragdoll!
+weapon_asm = assembly_2d()
+  | part_rect("custom_katana", size=(0.95, 0.048), at=(0.42, 0.0), z_order=6, color=(0.86, 0.90, 0.96))
+
+hero = biped_2d("hero_2d", height=1.75)
+  | socket("weapon_R", parent="forearm_R", at=(0.24, 0.0), angle=12)
+  | equip("custom_katana", socket="weapon_R", scale=1.0, z_order=6)
+  | cloth_hair("ponytail", attach="head", width=0.14, length=0.42, cols=3, rows=6, z_order=1, color=(0.24, 0.16, 0.10))
+
+hero_slash = hero
+  | animate(name="hero_slash", duration=0.72, fps=30, loop=false)
+  | swing_attack(arm="right", damage=40)
+  | foot_lock(thresh=0.06)
+  | blink_cycle(interval=0.55, duration=0.14, phase=0.25)
+  | lip_sync("Strike!", at=0.04, cps=12)
+  | cloth_sim(wind=(-1.4, 0.0), gust=0.55, substeps=8, iterations=6)
+
+enemy = biped_2d("enemy_2d", height=1.75)
+  | socket("shield_L", parent="forearm_L", at=(0.22, 0.0))
+  | equip("shield", socket="shield_L", scale=0.95, z_order=6)
+
+enemy_fall = enemy
+  | animate(name="enemy_idle", duration=0.40, fps=30, loop=false)
+  | idle_breathe(amp=0.8)
+  | ragdoll_death(at=0.05, duration=0.75, impulse=(-2.8, 1.4), name="enemy_collapse_2d")
+
+duel = pair_scene(hero_slash, enemy_fall, offset_a=(-0.62, 0.0), offset_b=(0.74, 0.0), flip_b=true, sync_hitbox=true)
+  | lint(swept_collision=false)`,
+
+      d2_knight: `// 2D Knight Equipped with Two-Handed Greatsword, Blade-Derived Smear, Dodge Roll & State Machine
+rig = biped_2d("knight_2d", height=1.75)
+  | socket("weapon_R", parent="forearm_R", at=(0.24, 0.0), angle=12)
+  | equip("greatsword", socket="weapon_R", scale=0.88, z_order=6)
+
+slash = rig
+  | animate(name="slash", duration=0.68, fps=30, loop=false)
+  | swing_attack(arm="right", damage=40)
+  | two_hand_grip(arm="left")
+  | cloth_sim(wind=(-1.4, 0.0), gust=0.6, substeps=8, iterations=6)
+
+jump = rig | animate(name="jump", duration=0.75, fps=30, loop=false) | jump_arc(height=0.65, forward=0.60)
+dodge = rig | animate(name="dodge_roll", duration=0.62, fps=30, loop=false) | dodge_roll(dir=1.0, distance=1.35)
+
+pack = pack_clips([slash, jump, dodge])
+  | state_machine(name="Knight2DSM", entry="slash", transitions=[("slash","jump",0.12,"jump_pressed")])
+  | lint(swept_collision=false)`,
+
+      d2_combat: `// 2D Gamedev Combat Pack: socket + 4 packed clips (slash, idle, walk, run) + hitbox + smear + XPBD cloak
+rig = biped_2d("hero_2d", height=1.75)
+  | socket("weapon_R", parent="forearm_R", at=(0.24, 0.0), angle=0)
+
+idle = rig | animate(name="idle", duration=1.4, fps=30, loop=true) | idle_breathe(amp=1.0)
+walk = rig | animate(name="walk", duration=1.0, fps=30, loop=true) | walk_cycle(speed=1.4, stride=0.68)
+run  = rig | animate(name="run",  duration=0.7, fps=30, loop=true) | run_cycle(speed=3.4, stride=1.25)
+slash = rig
+  | animate(name="slash_attack", duration=0.68, fps=30, loop=false)
+  | swing_attack(arm="right", damage=30, radius=0.26)
+  | swap_slot("slot_head", at=0.16, attachment="battle_cry")
+  | cloth_sim(wind=(-1.4, 0.0), gust=0.6, substeps=8, iterations=6)
+
+pack = pack_clips([slash, idle, walk, run]) | lint(swept_collision=false)`,
+
+      d2_biped: `// 2D side-view biped with C2 quintic 2-bone IK walk cycle & flared 2D XPBD cloth cape
+rig = biped_2d("hero_2d", height=1.75)
+
+clip = rig
+  | animate(name="walk", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.4, stride=0.68, step_height=0.11, bounce=0.04)
+  | cloth_sim(wind=(-1.2, 0.0), gust=0.65, substeps=8, iterations=6, collide_body=true)
+  | lint(swept_collision=false, foot_slide=true)`,
+
+      d2_rope: `// 2D 2-end pinned XPBD suspension rope bridge swaying under gravity & center impulse
+rig = rope_2d("bridge_2d", from=(-1.2, 1.15), to=(1.2, 1.15), segments=10, radius=0.036, pin_end=true)
+  | ground_plane(y=0.0, friction=0.8, restitution=0.1)
+
+clip = rig
+  | animate(name="bridge_sway", duration=1.8, fps=60, loop=false)
+  | simulate(gravity=(0, -9.81), substeps=20, impulses=[("seg_4", (0.0, -3.5)), ("seg_5", (0.0, -3.5))])
+  | lint(swept_collision=false)`,
+
+      d2_four_bar: `// Exact 2D 5-12-13 Grashof closed-loop 4-bar crank-rocker linkage solved via SE(2) XPBD
+asm = assembly_2d()
+  | part_rect("ground", size=(0.34, 0.04), at=(0.12, 0.02), static=true, z_order=0, color=(0.25, 0.28, 0.34))
+  | part_rect("crank", size=(0.024, 0.10), at=(0.0, 0.09), z_order=2, color=(0.88, 0.36, 0.16))
+  | part_rect("coupler", size=(0.26, 0.022), at=(0.12, 0.19), angle=22.619865, z_order=3, color=(0.24, 0.62, 0.85))
+  | part_rect("rocker", size=(0.024, 0.20), at=(0.24, 0.14), z_order=1, color=(0.32, 0.76, 0.42))
+
+rig = asm
+  | rig_2d(root="ground", name="four_bar_2d", density=120, gravity=(0, 0))
+  | joint("j_crank", parent="ground", child="crank", type="revolute", at=(0.0, 0.04))
+  | joint("j_coupler", parent="crank", child="coupler", type="revolute", at=(0.0, 0.14))
+  | joint("j_rocker", parent="ground", child="rocker", type="revolute", at=(0.24, 0.04))
+  | loop_pin("close_loop", a="coupler", b="rocker", at=(0.24, 0.24))
+
+clip = rig
+  | animate(name="crank_cycle_2d", duration=2.0, fps=30, loop=true)
+  | actuate("j_crank", from=0, to=360, continuous=true)
+  | lint(swept_collision=false)`,
+
+      d2_ragdoll: `// 2D articulated ragdoll drop & bounce under 2D XPBD gravity + angular joint limits
+rig = ragdoll_2d("stunt_doll", height=1.7)
+  | ground_plane(y=0.0, friction=0.85, restitution=0.12)
+
+clip = rig
+  | animate(name="ragdoll_drop", duration=1.8, fps=60, loop=false)
+  | simulate(gravity=(0, -9.81), substeps=12, impulses=[("torso", (4.0, 2.0))], restitution=0.15)
+  | lint(swept_collision=false)`,
+
+      d2_ik_arm: `// 2D Articulated 3-Bone Arm tracking a closed 2D loop via SDLS Jacobian IK
+rig = skeleton_2d("arm_2d")
+  | bone("base", head=(0.0, 0.0), tail=(0.0, 0.12), z_order=0, radius=0.04, color=(0.24, 0.28, 0.34))
+  | bone("upper", parent="base", head=(0.0, 0.12), tail=(0.0, 0.42), z_order=1, radius=0.028, color=(0.86, 0.56, 0.18))
+  | bone("forearm", parent="upper", head=(0.0, 0.42), tail=(0.28, 0.42), z_order=2, radius=0.024, color=(0.24, 0.58, 0.84))
+  | bone("hand", parent="forearm", head=(0.28, 0.42), tail=(0.42, 0.42), z_order=3, radius=0.020, color=(0.82, 0.26, 0.22))
+
+clip = rig
+  | animate(name="reach_2d", duration=2.0, fps=30, loop=true)
+  | ik_track("hand", path=[(0.40, 0.38), (0.30, 0.56), (0.22, 0.26), (0.40, 0.38)], solver="sdls")
+  | smooth(halflife=0.05)
+  | lint(swept_collision=false)`,
+
+      d2_car: `// 2D spring-damped car driving over sloped edge-chain terrain with spoke-rim wheels
+rig = car_2d("buggy_2d")
+  | ground_plane(y=0.0, friction=0.9, restitution=0.05)
+
+clip = rig
+  | animate(name="drive", duration=2.0, fps=30, loop=false)
+  | simulate(gravity=(0, -9.81), substeps=12, impulses=[("chassis", (35.0, 0.0))])
+  | lint(swept_collision=false)`,
+
+      four_bar: `// Exact 5-12-13 Grashof closed-loop 4-bar crank-rocker linkage (s+l = 0.36 < p+q = 0.44)
+asm = assembly()
+  | part_box("ground", size=(0.32, 0.04, 0.04), at=(0.12, 0, 0.02), color=(0.25, 0.28, 0.34))
+  | part_box("crank", size=(0.024, 0.024, 0.10), at=(0.0, 0, 0.09), color=(0.88, 0.36, 0.16))
+  | part_box("coupler", size=(0.26, 0.022, 0.022), at=(0.12, 0, 0.19), rot=(0, -22.619865, 0), color=(0.24, 0.62, 0.85))
+  | part_box("rocker", size=(0.024, 0.024, 0.20), at=(0.24, 0, 0.14), color=(0.32, 0.76, 0.42))
+
+rig = asm
+  | rig_from_parts(root="ground", name="four_bar_crank_rocker", density=2700)
+  | joint("j_crank", parent="ground", child="crank", type="hinge", anchor=(0.0, 0, 0.04), axis=(0, 1, 0))
+  | joint("j_coupler", parent="crank", child="coupler", type="hinge", anchor=(0.0, 0, 0.14), axis=(0, 1, 0))
+  | joint("j_rocker", parent="ground", child="rocker", type="hinge", anchor=(0.24, 0, 0.04), axis=(0, 1, 0))
+  | loop_connect("close_loop", a="coupler", anchor_a=(0.13, 0, 0), b="rocker", anchor_b=(0, 0, 0.10))
+
+clip = rig
+  | animate(name="crank_cycle", duration=2.0, fps=30, loop=true)
+  | actuate("j_crank", from=0, to=360, continuous=true)
+  | lint(swept_collision=false)`,
+
+      duel_3d: `// 3D Two-Character Synced Duel: Greatsword Knight vs Enemy Ragdoll Collapse synced to exact blade hitbox!
+knight = biped_rig("knight", res=24, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, 0.25), rot=(0, 75, 0))
+  | equip("greatsword", socket="weapon_R", scale=1.0)
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.90, cols=6, rows=8, color=(0.74, 0.16, 0.18))
+  | cloth_hair("hair", attach="head", width=0.14, length=0.40, cols=3, rows=6, color=(0.24, 0.16, 0.10))
+
+knight_slash = knight
+  | animate(name="knight_slash", duration=0.75, fps=30, loop=false)
+  | swing_attack(arm="right", damage=45)
+  | two_hand_grip(arm="left")
+  | foot_lock(thresh=0.06)
+  | blink_cycle(interval=2.0, duration=0.16, phase=0.2)
+  | lip_sync("For honor!", at=0.04, cps=14)
+  | cloth_sim(wind=(-1.4, 0.1, 0.0), gust=0.5, substeps=6, iterations=5)
+
+enemy = biped_rig("enemy", res=24, stiffness=0.55, cor=true, mode="cor")
+  | socket("off_L", parent="forearm_L", at=(0.0, 0.0, 0.22))
+  | equip("shield", socket="off_L", scale=0.95)
+
+enemy_fall = enemy
+  | animate(name="enemy_idle", duration=0.45, fps=30, loop=false)
+  | idle_breathe(amp=0.8)
+  | ragdoll_death(at=0.05, duration=0.80, impulse=(-3.0, 0.25, 1.5))
+
+duel = pair_scene(knight_slash, enemy_fall, offset_a=(-0.62, 0.0, 0.0), offset_b=(0.72, 0.0, 0.0), yaw_b=180, sync_hitbox=true)
+  | lint(swept_collision=false)`,
+
+      knight_3d: `// 3D Greatsword Knight: Equip + Two-Hand Grip IK + Look-At + Cape + 5-Clip Engine State Machine
+rig = biped_rig("knight_3d", res=28, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, 0.25), rot=(0, 75, 0))
+  | equip("greatsword", socket="weapon_R", scale=1.0)
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.68, length=0.92, cols=6, rows=8, color=(0.74, 0.16, 0.18))
+
+slash = rig
+  | animate(name="slash", duration=0.72, fps=30, loop=false)
+  | swing_attack(arm="right", damage=40)
+  | two_hand_grip(arm="left")
+  | look_at(target=(2.2, 0.3, 1.5), weight=0.6)
+  | cloth_sim(wind=(-1.4, 0.15, 0.0), gust=0.55, substeps=6, iterations=5)
+
+idle  = rig | animate(name="idle", duration=1.4, fps=30, loop=true) | idle_breathe(amp=1.0) | two_hand_grip(arm="left")
+jump  = rig | animate(name="jump", duration=0.75, fps=30, loop=false) | jump_arc(height=0.65, forward=0.60)
+dodge = rig | animate(name="dodge_roll", duration=0.65, fps=30, loop=false) | dodge_roll(dir=(1, 0, 0), distance=1.35)
+
+pack = pack_clips([slash, idle, jump, dodge])
+  | state_machine(name="KnightSM", entry="idle", transitions=[("idle","slash",0.12,"attack_pressed"),("idle","jump",0.10,"jump_pressed")])
+  | lint(swept_collision=false)`,
+
+      wolf_3d: `// 3D Articulated 15-Link Quadruped Wolf — Gallop & Trot Gait Pack with State Machine
+rig = quadruped_rig("wolf_3d")
+
+gallop = rig | animate(name="gallop", duration=0.55, fps=30, loop=true) | quadruped_gait("gallop", speed=4.8)
+trot   = rig | animate(name="trot", duration=0.75, fps=30, loop=true) | quadruped_gait("trot", speed=2.2)
+
+pack = pack_clips([gallop, trot])
+  | state_machine(name="QuadrupedSM", entry="trot", transitions=[("trot","gallop",0.20,"speed > 3.5")])
+  | lint(swept_collision=false)`,
+
+      combat_3d: `// 3D Combat Hero: GVB+CoR biped + weapon socket + XPBD cape + upper-body slash layered onto run + 3-clip pack
+rig = biped_rig("hero_combat", res=28, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, -0.22))
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.92, cols=6, rows=8, color=(0.76, 0.16, 0.18))
+
+idle = rig | animate(name="idle", duration=1.4, fps=30, loop=true) | idle_breathe(amp=1.0)
+run  = rig | animate(name="run", duration=0.72, fps=30, loop=true) | run_cycle(speed=3.0, stride=1.15)
+slash = rig | animate(name="slash", duration=0.72, fps=30, loop=false) | swing_attack(arm="right", damage=30, radius=0.24)
+hit  = rig | animate(name="hit_react", duration=0.55, fps=30, loop=false) | hit_react(dir=(-1, 0, 0), strength=1.0)
+
+run_slash = run
+  | additive_layer(slash, mask=["spine", "chest", "head", "upper_arm_R", "forearm_R"], weight=1.0, name="run_slash")
+  | cloth_sim(wind=(-1.6, 0.15, 0.0), gust=0.6, substeps=6, iterations=5)
+
+pack = pack_clips([run_slash, idle, hit]) | lint(swept_collision=false)`,
+
+      ik_arm: `// 3-DOF articulated robot arm tracking a closed 3D trajectory via Buss & Kim SDLS IK
+asm = assembly()
+  | part_cyl("base", r=0.10, h=0.06, at=(0, 0, 0.03), color=(0.22, 0.25, 0.30))
+  | part_box("shoulder", size=(0.06, 0.06, 0.24), at=(0, 0, 0.18), color=(0.86, 0.56, 0.18))
+  | part_box("elbow", size=(0.24, 0.05, 0.05), at=(0.12, 0, 0.30), color=(0.24, 0.58, 0.84))
+  | part_box("wrist", size=(0.14, 0.04, 0.04), at=(0.31, 0, 0.30), color=(0.82, 0.26, 0.22))
+
+rig = asm
+  | rig_from_parts(root="base", name="sdls_robot_arm", density=2700)
+  | joint("j_yaw", parent="base", child="shoulder", type="hinge", anchor=(0, 0, 0.06), axis=(0, 0, 1))
+  | joint("j_pitch", parent="shoulder", child="elbow", type="hinge", anchor=(0, 0, 0.30), axis=(0, 1, 0), range=(-120, 120))
+  | joint("j_wrist", parent="elbow", child="wrist", type="hinge", anchor=(0.24, 0, 0.30), axis=(0, 1, 0), range=(-110, 110))
+
+clip = rig
+  | animate(name="reach_arc", duration=2.0, fps=30, loop=true)
+  | ik_track("wrist", tip=(0.07, 0, 0), path=[(0.30, 0.0, 0.32), (0.24, 0.16, 0.40), (0.28, -0.14, 0.26), (0.30, 0.0, 0.32)])
+  | smooth(halflife=0.08)
+  | lint(swept_collision=false)`,
+
+      biped: `// Organic Geodesic Voxel skinned biped with CoR deformation & Overgrowth stride-wheel walk
+rig = biped_rig("hero", res=32, stiffness=0.55, cor=true, mode="cor")
+
+clip = rig
+  | animate(name="walk", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.35, stride=0.68, step_height=0.11, bounce=0.04)
+  | lint(swept_collision=false, foot_slide=true, skin_collapse=true)`,
+
+      biped_cloth: `// 3D Organic GVB + CoR biped walking with a flowing 3D XPBD cloth cape & body collision
+rig = biped_rig("hero_cloth", res=32, stiffness=0.55, cor=true, mode="cor")
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.95, cols=7, rows=10, color=(0.78, 0.16, 0.18))
+
+clip = rig
+  | animate(name="walk_cape_3d", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=0.95, stride=0.90, step_height=0.09, bounce=0.025)
+  | cloth_sim(wind=(-1.4, 0.2, 0.0), gust=0.55, substeps=8, iterations=6, collide_body=true)
+  | lint(swept_collision=false, foot_slide=true, skin_collapse=true)`,
+
+      oak: `// RootCause-compatible branching oak tree with periodic harmonic wind sway
+rig = tree_rig("oak", res=28, stiffness=0.5, cor=true, mode="cor")
+
+clip = rig
+  | animate(name="breeze", duration=2.0, fps=30, loop=true)
+  | wind_sway(speed=5.5, gust_hz=0.5, dir=(1, 0.25, 0))
+  | lint(swept_collision=false)`,
+
+      collision: `// Intentional inter-part swept collision caught by Rotational Conservative Advancement
+asm = assembly()
+  | part_box("base", size=(0.40, 0.30, 0.06), at=(0, 0, 0.03), color=(0.25, 0.28, 0.34))
+  | part_box("arm", size=(0.34, 0.05, 0.05), at=(0.17, 0, 0.13), color=(0.86, 0.48, 0.16))
+  | part_box("post", size=(0.07, 0.07, 0.24), at=(0.0, 0.20, 0.14), color=(0.24, 0.62, 0.85))
+
+rig = asm
+  | rig_from_parts(root="base", name="collision_demo")
+  | joint("j_arm", parent="base", child="arm", type="hinge", anchor=(0, 0, 0.13), axis=(0, 0, 1))
+  | joint("j_post", parent="base", child="post", type="fixed")
+
+clip = rig
+  | animate(name="sweep_hit", duration=1.2, fps=30, loop=false)
+  | actuate("j_arm", from=0, to=120)
+  | lint(swept_collision=true)`
+    };
+
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder("utf-8");
+
+    const statusDot = document.getElementById("statusDot");
+    const wasmStatus = document.getElementById("wasmStatus");
+    const editor = document.getElementById("editor");
+    const gutter = document.getElementById("gutter");
+    const presetSelect = document.getElementById("presetSelect");
+    const runBtn = document.getElementById("runBtn");
+    const previewImg = document.getElementById("previewImg");
+    const previewSvg = document.getElementById("previewSvg");
+    const previewTitle = document.getElementById("previewTitle");
+    const viewTabs = document.getElementById("viewTabs");
+    const viewTabBtns = [...document.querySelectorAll("#viewTabs .view-tab")];
+    const statsBar = document.getElementById("statsBar");
+    const consoleEl = document.getElementById("console");
+    const timingLabel = document.getElementById("timingLabel");
+    const lintSummaryMeta = document.getElementById("lintSummaryMeta");
+    const mountedLabel = document.getElementById("mountedLabel");
+    const glbUpload = document.getElementById("glbUpload");
+    const dropOverlay = document.getElementById("dropOverlay");
+    const toastRegion = document.getElementById("toastRegion");
+    const exportBtns = [...document.querySelectorAll("#exportBar button")];
+
+    function syncGutter() {
+      const count = editor.value.split("\n").length;
+      let s = "";
+      for (let i = 1; i <= count; i++) s += i + "\n";
+      gutter.textContent = s;
+    }
+
+    editor.addEventListener("input", syncGutter);
+    editor.addEventListener("scroll", () => { gutter.scrollTop = editor.scrollTop; });
+    editor.value = PRESETS.four_bar;
+    syncGutter();
+
+    function toast(title, detail = "") {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.innerHTML = `<span>${title}</span>${detail ? `<span class="toast-mono">${detail}</span>` : ""}`;
+      toastRegion.appendChild(el);
+      let remaining = 2600;
+      let started = performance.now();
+      let timer = setTimeout(dismiss, remaining);
+
+      function dismiss() {
+        el.classList.add("leaving");
+        setTimeout(() => el.remove(), 220);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearTimeout(timer);
+          remaining -= performance.now() - started;
+        } else if (remaining > 0 && el.isConnected) {
+          started = performance.now();
+          timer = setTimeout(dismiss, remaining);
+        }
+      });
+    }
+
+    let wasm = null;
+    let lastPngUrl = null;
+    let lastPngBytes = null;
+    let lastSvgUrl = null;
+    let lastSvgBytes = null;
+    let lastIs2d = false;
+    let activeView = "png";
+
+    const live3dWrap = document.getElementById("live3dWrap");
+    const preview3d = document.getElementById("preview3d");
+    const l3dPlay = document.getElementById("l3dPlay");
+    const l3dClip = document.getElementById("l3dClip");
+    const l3dScrub = document.getElementById("l3dScrub");
+    const l3dTime = document.getElementById("l3dTime");
+
+    // Lightweight zero-dependency GLB 2.0 interactive orbit + clip playback viewer
+    const viewer3d = {
+      scene: null,
+      yaw: 0.65,
+      pitch: 0.28,
+      dist: 2.4,
+      center: [0, 0.6, 0],
+      playing: true,
+      clipIdx: 0,
+      time: 0,
+      lastTs: 0,
+      raf: 0,
+      dirty: true,
+    };
+
+    function parseGlbScene(u8) {
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      if (dv.getUint32(0, true) !== 0x46546C67) return null;
+      const jsonLen = dv.getUint32(12, true);
+      const gltf = JSON.parse(decoder.decode(u8.subarray(20, 20 + jsonLen)));
+      let binStart = 20 + jsonLen;
+      let bin = new Uint8Array(0);
+      if (binStart + 8 <= u8.byteLength) {
+        const binLen = dv.getUint32(binStart, true);
+        bin = u8.subarray(binStart + 8, binStart + 8 + binLen);
+      }
+      const readAcc = (idx) => {
+        const acc = gltf.accessors[idx];
+        const bv = gltf.bufferViews[acc.bufferView];
+        const off = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+        const comps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[acc.type] || 1;
+        const n = acc.count * comps;
+        if (acc.componentType === 5126) return new Float32Array(bin.buffer, bin.byteOffset + off, n);
+        if (acc.componentType === 5125) return new Uint32Array(bin.buffer, bin.byteOffset + off, n);
+        if (acc.componentType === 5123) return new Uint16Array(bin.buffer, bin.byteOffset + off, n);
+        return new Uint8Array(bin.buffer, bin.byteOffset + off, n);
+      };
+      const meshes = (gltf.meshes || []).map((m) => {
+        const prim = m.primitives[0];
+        const pos = readAcc(prim.attributes.POSITION);
+        const idx = prim.indices != null ? readAcc(prim.indices) : null;
+        const joints = prim.attributes.JOINTS_0 != null ? readAcc(prim.attributes.JOINTS_0) : null;
+        const weights = prim.attributes.WEIGHTS_0 != null ? readAcc(prim.attributes.WEIGHTS_0) : null;
+        const mat = prim.material != null && gltf.materials ? gltf.materials[prim.material] : null;
+        const rgba = mat?.pbrMetallicRoughness?.baseColorFactor || [0.68, 0.72, 0.78, 1];
+        const targets = (prim.targets || []).map((t) => readAcc(t.POSITION));
+        return { pos, idx, joints, weights, rgba, targets };
+      });
+      const skins = (gltf.skins || []).map((s) => ({
+        joints: s.joints || [],
+        ibm: s.inverseBindMatrices != null ? readAcc(s.inverseBindMatrices) : null,
+      }));
+      const nodes = (gltf.nodes || []).map((n) => ({
+        name: n.name || "",
+        mesh: n.mesh,
+        skin: n.skin,
+        children: n.children || [],
+        t: n.translation ? [...n.translation] : [0, 0, 0],
+        r: n.rotation ? [...n.rotation] : [0, 0, 0, 1],
+        s: n.scale ? [...n.scale] : [1, 1, 1],
+      }));
+      const hasParent = new Set();
+      nodes.forEach((n) => n.children.forEach((c) => hasParent.add(c)));
+      const roots = nodes.map((_, i) => i).filter((i) => !hasParent.has(i));
+      const anims = (gltf.animations || []).map((a, ai) => {
+        let dur = 0;
+        const channels = (a.channels || []).map((ch) => {
+          const smp = a.samplers[ch.sampler];
+          const times = readAcc(smp.input);
+          const vals = readAcc(smp.output);
+          if (times.length) dur = Math.max(dur, times[times.length - 1]);
+          return { node: ch.target.node, path: ch.target.path, times, vals };
+        });
+        return { name: a.name || `clip_${ai}`, duration: dur || 1, channels };
+      });
+      return { nodes, roots, meshes, skins, anims };
+    }
+
+    const qMul = (a, b) => [
+      a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+      a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+      a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+      a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2],
+    ];
+    const qRot = (q, v) => {
+      const tx = 2*(q[1]*v[2]-q[2]*v[1]), ty = 2*(q[2]*v[0]-q[0]*v[2]), tz = 2*(q[0]*v[1]-q[1]*v[0]);
+      return [v[0]+q[3]*tx+(q[1]*tz-q[2]*ty), v[1]+q[3]*ty+(q[2]*tx-q[0]*tz), v[2]+q[3]*tz+(q[0]*ty-q[1]*tx)];
+    };
+    function mat4FromTRS(t, r, s) {
+      const [x,y,z,w] = r;
+      const x2=x+x, y2=y+y, z2=z+z, xx=x*x2, xy=x*y2, xz=x*z2, yy=y*y2, yz=y*z2, zz=z*z2, wx=w*x2, wy=w*y2, wz=w*z2;
+      return [
+        (1-(yy+zz))*s[0], (xy+wz)*s[0], (xz-wy)*s[0], 0,
+        (xy-wz)*s[1], (1-(xx+zz))*s[1], (yz+wx)*s[1], 0,
+        (xz+wy)*s[2], (yz-wx)*s[2], (1-(xx+yy))*s[2], 0,
+        t[0], t[1], t[2], 1,
+      ];
+    }
+    function mat4Mul(a, b) {
+      const o = new Float64Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+        o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+      return o;
+    }
+    const mat4Pt = (m, p) => [
+      m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],
+      m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],
+      m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14],
+    ];
+
+    function sampleChannel(ch, time) {
+      const ts = ch.times;
+      if (!ts.length) return null;
+      const stride = ch.vals.length / ts.length;
+      if (time <= ts[0]) return ch.vals.subarray(0, stride);
+      if (time >= ts[ts.length - 1]) return ch.vals.subarray((ts.length - 1) * stride, ts.length * stride);
+      let lo = 0, hi = ts.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ts[mid] <= time) lo = mid; else hi = mid; }
+      const u = (time - ts[lo]) / Math.max(1e-9, ts[hi] - ts[lo]);
+      const out = new Float64Array(stride);
+      const a0 = lo * stride, b0 = hi * stride;
+      if (ch.path === "rotation" && stride === 4) {
+        let dot = 0; for (let k = 0; k < 4; k++) dot += ch.vals[a0+k]*ch.vals[b0+k];
+        const sgn = dot < 0 ? -1 : 1;
+        let len = 0;
+        for (let k = 0; k < 4; k++) { out[k] = ch.vals[a0+k]*(1-u) + sgn*ch.vals[b0+k]*u; len += out[k]*out[k]; }
+        len = Math.hypot(...out) || 1;
+        for (let k = 0; k < 4; k++) out[k] /= len;
+      } else {
+        for (let k = 0; k < stride; k++) out[k] = ch.vals[a0+k]*(1-u) + ch.vals[b0+k]*u;
+      }
+      return out;
+    }
+
+    function renderLive3D() {
+      const sc = viewer3d.scene;
+      if (!sc) return;
+      const ctx = preview3d.getContext("2d");
+      const W = preview3d.width, H = preview3d.height;
+      ctx.fillStyle = "#0b0e15";
+      ctx.fillRect(0, 0, W, H);
+
+      const nCount = sc.nodes.length;
+      const locT = sc.nodes.map((n) => [...n.t]);
+      const locR = sc.nodes.map((n) => [...n.r]);
+      const locS = sc.nodes.map((n) => [...n.s]);
+      const morphW = new Map();
+      const anim = sc.anims[viewer3d.clipIdx];
+      if (anim) {
+        for (const ch of anim.channels) {
+          const v = sampleChannel(ch, viewer3d.time);
+          if (!v) continue;
+          if (ch.path === "translation") locT[ch.node] = [v[0], v[1], v[2]];
+          else if (ch.path === "rotation") locR[ch.node] = [v[0], v[1], v[2], v[3]];
+          else if (ch.path === "scale") locS[ch.node] = [v[0], v[1], v[2]];
+          else if (ch.path === "weights") morphW.set(ch.node, v);
+        }
+      }
+      const worldM = new Array(nCount);
+      const visit = (ni, parentM) => {
+        const lm = mat4FromTRS(locT[ni], locR[ni], locS[ni]);
+        worldM[ni] = parentM ? mat4Mul(parentM, lm) : lm;
+        for (const c of sc.nodes[ni].children) visit(c, worldM[ni]);
+      };
+      for (const r of sc.roots) visit(r, null);
+
+      const cy = Math.cos(viewer3d.yaw), sy = Math.sin(viewer3d.yaw);
+      const cp = Math.cos(viewer3d.pitch), sp = Math.sin(viewer3d.pitch);
+      const eye = [
+        viewer3d.center[0] + viewer3d.dist * cp * sy,
+        viewer3d.center[1] + viewer3d.dist * sp,
+        viewer3d.center[2] + viewer3d.dist * cp * cy,
+      ];
+      const f = [viewer3d.center[0]-eye[0], viewer3d.center[1]-eye[1], viewer3d.center[2]-eye[2]];
+      const fl = Math.hypot(...f) || 1; f[0]/=fl; f[1]/=fl; f[2]/=fl;
+      const rx = f[1]*0 - f[2]*1, ry = f[2]*0 - f[0]*0, rz = f[0]*1 - f[1]*0;
+      const right = [-f[2], 0, f[0]];
+      const rl = Math.hypot(...right) || 1; right[0]/=rl; right[2]/=rl;
+      const up = [right[1]*f[2]-right[2]*f[1], right[2]*f[0]-right[0]*f[2], right[0]*f[1]-right[1]*f[0]];
+      const focal = H * 1.15;
+      const project = (p) => {
+        const dx = p[0]-eye[0], dy = p[1]-eye[1], dz = p[2]-eye[2];
+        const cx = dx*right[0] + dy*right[1] + dz*right[2];
+        const cy2 = dx*up[0] + dy*up[1] + dz*up[2];
+        const cz = dx*f[0] + dy*f[1] + dz*f[2];
+        if (cz < 0.05) return null;
+        return [W*0.5 + (cx/cz)*focal, H*0.5 - (cy2/cz)*focal, cz];
+      };
+
+      // Subtle floor grid at Y=0
+      ctx.strokeStyle = "rgba(124,198,224,0.10)";
+      ctx.lineWidth = 1;
+      for (let g = -3; g <= 3; g++) {
+        const a = project([g*0.4, 0, -1.2]), b = project([g*0.4, 0, 1.2]);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+        const c = project([-1.2, 0, g*0.4]), d = project([1.2, 0, g*0.4]);
+        if (c && d) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke(); }
+      }
+
+      const tris = [];
+      const light = [0.45, 0.78, 0.43];
+      for (let ni = 0; ni < nCount; ni++) {
+        const nd = sc.nodes[ni];
+        if (nd.mesh == null) continue;
+        const mesh = sc.meshes[nd.mesh];
+        const vCount = mesh.pos.length / 3;
+        const wPos = new Array(vCount);
+        const mw = morphW.get(ni);
+        const skin = nd.skin != null ? sc.skins[nd.skin] : null;
+        let jointMats = null;
+        if (skin && skin.ibm) {
+          jointMats = skin.joints.map((ji, k) => mat4Mul(worldM[ji], skin.ibm.subarray(k*16, k*16+16)));
+        }
+        for (let vi = 0; vi < vCount; vi++) {
+          let x = mesh.pos[vi*3], y = mesh.pos[vi*3+1], z = mesh.pos[vi*3+2];
+          if (mw && mesh.targets.length) {
+            for (let ti = 0; ti < mesh.targets.length && ti < mw.length; ti++) {
+              const wt = mw[ti];
+              if (wt > 1e-4) {
+                const tp = mesh.targets[ti];
+                x += tp[vi*3]*wt; y += tp[vi*3+1]*wt; z += tp[vi*3+2]*wt;
+              }
+            }
+          }
+          if (jointMats && mesh.joints && mesh.weights) {
+            let sx = 0, sy = 0, sz = 0;
+            for (let k = 0; k < 4; k++) {
+              const w = mesh.weights[vi*4+k];
+              if (w > 1e-4) {
+                const jm = jointMats[mesh.joints[vi*4+k]];
+                if (jm) {
+                  const pt = mat4Pt(jm, [x, y, z]);
+                  sx += pt[0]*w; sy += pt[1]*w; sz += pt[2]*w;
+                }
+              }
+            }
+            wPos[vi] = [sx, sy, sz];
+          } else {
+            wPos[vi] = mat4Pt(worldM[ni], [x, y, z]);
+          }
+        }
+        const indices = mesh.idx;
+        const tCount = indices ? indices.length / 3 : vCount / 3;
+        const step = tCount > 3600 ? 2 : 1;
+        for (let ti = 0; ti < tCount; ti += step) {
+          const i0 = indices ? indices[ti*3] : ti*3;
+          const i1 = indices ? indices[ti*3+1] : ti*3+1;
+          const i2 = indices ? indices[ti*3+2] : ti*3+2;
+          const p0 = wPos[i0], p1 = wPos[i1], p2 = wPos[i2];
+          const s0 = project(p0), s1 = project(p1), s2 = project(p2);
+          if (!s0 || !s1 || !s2) continue;
+          const ux = p1[0]-p0[0], uy = p1[1]-p0[1], uz = p1[2]-p0[2];
+          const vx = p2[0]-p0[0], vy = p2[1]-p0[1], vz = p2[2]-p0[2];
+          const nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          const ndl = Math.abs((nx*light[0] + ny*light[1] + nz*light[2]) / nl);
+          const shade = 0.34 + 0.66 * ndl;
+          const r = Math.min(255, Math.round(mesh.rgba[0] * 255 * shade));
+          const g = Math.min(255, Math.round(mesh.rgba[1] * 255 * shade));
+          const b = Math.min(255, Math.round(mesh.rgba[2] * 255 * shade));
+          tris.push({ z: (s0[2]+s1[2]+s2[2])/3, s0, s1, s2, col: `rgb(${r},${g},${b})` });
+        }
+      }
+      tris.sort((a, b) => b.z - a.z);
+      for (const tr of tris) {
+        ctx.fillStyle = tr.col;
+        ctx.beginPath();
+        ctx.moveTo(tr.s0[0], tr.s0[1]);
+        ctx.lineTo(tr.s1[0], tr.s1[1]);
+        ctx.lineTo(tr.s2[0], tr.s2[1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // Draw SOCKET_* cyan diamonds
+      for (let ni = 0; ni < nCount; ni++) {
+        if (!sc.nodes[ni].name.startsWith("SOCKET_")) continue;
+        const pt = mat4Pt(worldM[ni], [0, 0, 0]);
+        const sp2 = project(pt);
+        if (!sp2) continue;
+        ctx.strokeStyle = "#4ae0f5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sp2[0], sp2[1]-7); ctx.lineTo(sp2[0]+7, sp2[1]);
+        ctx.lineTo(sp2[0], sp2[1]+7); ctx.lineTo(sp2[0]-7, sp2[1]);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+
+    function loadLive3DFromWasm() {
+      if (!wasm || lastIs2d) return;
+      const { resp, artifacts } = wasm.callJson({ cmd: "export", out: ["live3d.glb"] });
+      if (!resp.ok || !artifacts.length) return;
+      const sc = parseGlbScene(artifacts[0].bytes);
+      if (!sc) return;
+      viewer3d.scene = sc;
+      viewer3d.clipIdx = 0;
+      viewer3d.time = 0;
+      viewer3d.dirty = false;
+      // Auto-frame bounding box
+      let minY = 1e9, maxY = -1e9, maxR = 0.2;
+      for (const m of sc.meshes) {
+        for (let i = 0; i < m.pos.length; i += 3) {
+          minY = Math.min(minY, m.pos[i+1]);
+          maxY = Math.max(maxY, m.pos[i+1]);
+          maxR = Math.max(maxR, Math.hypot(m.pos[i], m.pos[i+2]));
+        }
+      }
+      if (minY < maxY) {
+        viewer3d.center = [0, 0.5*(minY+maxY), 0];
+        viewer3d.dist = Math.max(0.85, Math.max(maxY - minY, maxR * 2) * 1.95);
+      }
+      l3dClip.innerHTML = sc.anims.length
+        ? sc.anims.map((a, i) => `<option value="${i}">${a.name} (${a.duration.toFixed(2)}s)</option>`).join("")
+        : `<option value="0">rest pose</option>`;
+      renderLive3D();
+    }
+
+    function tickLive3D(ts) {
+      if (activeView === "3d" && viewer3d.scene) {
+        const dt = viewer3d.lastTs ? Math.min(0.05, (ts - viewer3d.lastTs) / 1000) : 0;
+        viewer3d.lastTs = ts;
+        const anim = viewer3d.scene.anims[viewer3d.clipIdx];
+        if (viewer3d.playing && anim && anim.duration > 0) {
+          viewer3d.time = (viewer3d.time + dt) % anim.duration;
+          l3dScrub.value = (viewer3d.time / anim.duration).toFixed(3);
+          l3dTime.textContent = `${viewer3d.time.toFixed(2)}s`;
+        }
+        renderLive3D();
+        viewer3d.raf = requestAnimationFrame(tickLive3D);
+      } else {
+        viewer3d.raf = 0;
+        viewer3d.lastTs = 0;
+      }
+    }
+
+    let drag3d = null;
+    preview3d.addEventListener("pointerdown", (e) => {
+      drag3d = { x: e.clientX, y: e.clientY, yaw: viewer3d.yaw, pitch: viewer3d.pitch };
+      preview3d.setPointerCapture(e.pointerId);
+    });
+    preview3d.addEventListener("pointermove", (e) => {
+      if (!drag3d) return;
+      viewer3d.yaw = drag3d.yaw - (e.clientX - drag3d.x) * 0.01;
+      viewer3d.pitch = Math.max(-1.2, Math.min(1.2, drag3d.pitch + (e.clientY - drag3d.y) * 0.01));
+      renderLive3D();
+    });
+    preview3d.addEventListener("pointerup", () => { drag3d = null; });
+    preview3d.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      viewer3d.dist = Math.max(0.35, Math.min(12.0, viewer3d.dist * (1 + e.deltaY * 0.0015)));
+      renderLive3D();
+    }, { passive: false });
+    l3dPlay.addEventListener("click", () => {
+      viewer3d.playing = !viewer3d.playing;
+      l3dPlay.textContent = viewer3d.playing ? "Pause" : "Play";
+    });
+    l3dClip.addEventListener("change", () => {
+      viewer3d.clipIdx = Number(l3dClip.value) || 0;
+      viewer3d.time = 0;
+      renderLive3D();
+    });
+    l3dScrub.addEventListener("input", () => {
+      const anim = viewer3d.scene?.anims[viewer3d.clipIdx];
+      if (!anim) return;
+      viewer3d.playing = false;
+      l3dPlay.textContent = "Play";
+      viewer3d.time = Number(l3dScrub.value) * anim.duration;
+      l3dTime.textContent = `${viewer3d.time.toFixed(2)}s`;
+      renderLive3D();
+    });
+
+    function setActiveView(view) {
+      activeView = view;
+      viewTabBtns.forEach((b) => {
+        const on = b.dataset.view === view;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      live3dWrap.classList.remove("active");
+      if (view === "svg" && lastSvgUrl) {
+        previewImg.style.display = "none";
+        previewSvg.style.display = "block";
+        previewTitle.textContent = "Live Animated SVG";
+      } else if (view === "3d" && !lastIs2d) {
+        previewImg.style.display = "none";
+        previewSvg.style.display = "none";
+        live3dWrap.classList.add("active");
+        previewTitle.textContent = "Interactive 3D Orbit & Clip Player";
+        if (viewer3d.dirty) loadLive3DFromWasm();
+        if (!viewer3d.raf) viewer3d.raf = requestAnimationFrame(tickLive3D);
+      } else {
+        previewSvg.style.display = "none";
+        previewImg.style.display = "block";
+        previewTitle.textContent = "8-Frame Contact Sheet";
+      }
+    }
+
+    viewTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setActiveView(btn.dataset.view));
+    });
+
+    async function initWasm() {
+      const resp = await fetch("../npm/wasm/bonedry.wasm");
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ../npm/wasm/bonedry.wasm`);
+      const bytes = await resp.arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(bytes, {});
+      const ex = instance.exports;
+      const sid = ex.bonedry_session_new();
+
+      const writeBytes = (u8) => {
+        const ptr = ex.bonedry_alloc(u8.length);
+        new Uint8Array(ex.memory.buffer, ptr, u8.length).set(u8);
+        return { ptr, len: u8.length };
+      };
+      const freeBytes = (h) => ex.bonedry_dealloc(h.ptr, h.len);
+      const readUtf8 = (ptr, len) => decoder.decode(new Uint8Array(ex.memory.buffer, ptr, len));
+      const readCopy = (ptr, len) => new Uint8Array(ex.memory.buffer.slice(ptr, ptr + len));
+
+      wasm = {
+        mountFile(name, data) {
+          const p = writeBytes(encoder.encode(name));
+          const d = writeBytes(data);
+          ex.bonedry_mount_file(sid, p.ptr, p.len, d.ptr, d.len);
+          freeBytes(p);
+          freeBytes(d);
+        },
+        callJson(obj) {
+          const req = writeBytes(encoder.encode(JSON.stringify(obj)));
+          const rLen = ex.bonedry_call_json(sid, req.ptr, req.len);
+          freeBytes(req);
+          const rPtr = ex.bonedry_response_ptr(sid);
+          const parsed = JSON.parse(readUtf8(rPtr, rLen));
+          const count = ex.bonedry_artifact_count(sid);
+          const artifacts = [];
+          for (let i = 0; i < count; i++) {
+            artifacts.push({
+              path: readUtf8(ex.bonedry_artifact_path_ptr(sid, i), ex.bonedry_artifact_path_len(sid, i)),
+              bytes: readCopy(ex.bonedry_artifact_data_ptr(sid, i), ex.bonedry_artifact_data_len(sid, i)),
+            });
+          }
+          return { resp: parsed, artifacts };
+        },
+      };
+
+      const kb = (bytes.byteLength / 1024).toFixed(0);
+      statusDot.classList.add("ready");
+      wasmStatus.textContent = `WASM ${kb} KB · ready`;
+      runBtn.disabled = false;
+      runEval({ animateSwap: false });
+    }
+
+    function metricCard(label, value, cls = "") {
+      return `<div class="metric ${cls}"><span class="metric-label">${label}</span><span class="metric-value">${value}</span></div>`;
+    }
+
+    function runEval({ animateSwap = false } = {}) {
+      if (!wasm) return;
+      if (animateSwap) previewImg.classList.add("swapping");
+
+      const is2d = /\b(assembly_2d|skeleton_2d|biped_2d|quadruped_2d|ragdoll_2d|car_2d|plant_2d|rope_2d|prop_chest_2d|prop_sign|prop_sign_2d|load_svg|project_2d)\s*\(/.test(editor.value);
+      lastIs2d = is2d;
+      viewer3d.dirty = true;
+      const t0 = performance.now();
+      const { resp, artifacts } = wasm.callJson({
+        cmd: "eval",
+        code: editor.value,
+        strict: false,
+        out: is2d ? ["preview.png", "preview.anim.svg"] : ["preview.png"],
+      });
+      const dt = (performance.now() - t0).toFixed(1);
+      timingLabel.textContent = is2d ? `Eval + 8f PNG + anim.svg · ${dt} ms` : `Eval + 8f render · ${dt} ms`;
+
+      if (!resp.ok) {
+        statsBar.innerHTML = metricCard("Status", "Eval error", "err");
+        lintSummaryMeta.textContent = "Error";
+        consoleEl.textContent = resp.error;
+        previewImg.classList.remove("swapping");
+        return;
+      }
+
+      const r = resp.result;
+      const lintClean = !r.lint;
+      const hasErrors = r.lint && r.lint.issues.some((i) => i.severity === "error" || i.severity === "Error");
+      const lintCls = lintClean ? "ok" : hasErrors ? "err" : "warn";
+      const lintText = lintClean ? "0 tok clean" : `${r.lint.issues.length} issue(s)`;
+
+      statsBar.innerHTML = [
+        metricCard("Links / Joints", `${r.links} / ${r.joints}`),
+        metricCard("Loops", `${r.loops}`),
+        metricCard("Total Mass", `${r.total_mass_kg.toFixed(2)} kg`),
+        metricCard("Loop Residual", r.max_loop_residual_m != null ? `${r.max_loop_residual_m.toExponential(2)} m` : "—"),
+        metricCard("Lint", lintText, lintCls),
+      ].join("");
+
+      lintSummaryMeta.textContent = lintClean ? "Clean (omitted)" : `${r.lint.issues.length} diagnostic(s)`;
+      consoleEl.textContent = JSON.stringify(r, null, 2);
+
+      const pngArt = artifacts.find((a) => a.path.endsWith(".png"));
+      if (pngArt) {
+        if (lastPngUrl) URL.revokeObjectURL(lastPngUrl);
+        lastPngBytes = pngArt.bytes;
+        lastPngUrl = URL.createObjectURL(new Blob([pngArt.bytes], { type: "image/png" }));
+        previewImg.src = lastPngUrl;
+        if (animateSwap) {
+          requestAnimationFrame(() => previewImg.classList.remove("swapping"));
+        }
+      }
+      const svgArt = artifacts.find((a) => a.path.endsWith(".anim.svg"));
+      viewTabs.style.display = "inline-flex";
+      viewTabBtns.forEach((b) => {
+        if (b.dataset.view === "svg") b.style.display = svgArt ? "" : "none";
+        if (b.dataset.view === "3d") b.style.display = is2d ? "none" : "";
+      });
+      if (svgArt) {
+        if (lastSvgUrl) URL.revokeObjectURL(lastSvgUrl);
+        lastSvgBytes = svgArt.bytes;
+        lastSvgUrl = URL.createObjectURL(new Blob([svgArt.bytes], { type: "image/svg+xml" }));
+        previewSvg.src = lastSvgUrl;
+        setActiveView(activeView === "3d" ? "png" : activeView);
+      } else {
+        setActiveView(activeView === "svg" ? "png" : activeView);
+      }
+      exportBtns.forEach((b) => {
+        const d = b.dataset.dim || "3d";
+        const show = d === "both" || (is2d ? d === "2d" : d === "3d");
+        b.style.display = show ? "" : "none";
+        b.disabled = false;
+      });
+    }
+
+    function downloadBytes(filename, bytes) {
+      const url = URL.createObjectURL(new Blob([bytes]));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    exportBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ext = btn.dataset.ext;
+        if (ext === "png" && lastPngBytes) {
+          downloadBytes("bonedry_8f.png", lastPngBytes);
+          toast("Exported contact sheet", `${(lastPngBytes.length / 1024).toFixed(1)} KB`);
+          return;
+        }
+        const { resp, artifacts } = wasm.callJson({
+          cmd: "export",
+          out: [`bonedry_export.${ext}`],
+        });
+        if (!resp.ok) {
+          consoleEl.textContent = resp.error;
+          toast("Export failed", ext);
+          return;
+        }
+        for (const art of artifacts) {
+          downloadBytes(art.path, art.bytes);
+        }
+        const totalKb = (artifacts.reduce((s, a) => s + a.bytes.length, 0) / 1024).toFixed(1);
+        toast(`Exported .${ext}`, `${artifacts.length} file(s) · ${totalKb} KB`);
+      });
+    });
+
+    presetSelect.addEventListener("change", () => {
+      editor.value = PRESETS[presetSelect.value];
+      syncGutter();
+      runEval({ animateSwap: true });
+    });
+
+    runBtn.addEventListener("click", () => runEval({ animateSwap: false }));
+
+    editor.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        // Zero animation on keyboard-initiated action
+        runEval({ animateSwap: false });
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        const s = editor.selectionStart;
+        const end = editor.selectionEnd;
+        editor.value = editor.value.slice(0, s) + "  " + editor.value.slice(end);
+        editor.selectionStart = editor.selectionEnd = s + 2;
+        syncGutter();
+      }
+    });
+
+    async function mountUploadedFile(file) {
+      if (!file || !wasm) return;
+      const u8 = new Uint8Array(await file.arrayBuffer());
+      wasm.mountFile(file.name, u8);
+      wasm.mountFile("-", u8);
+      const kb = (u8.length / 1024).toFixed(1);
+      mountedLabel.textContent = `VFS: ${file.name} (${kb} KB)`;
+      if (file.name.toLowerCase().endsWith(".svg")) {
+        editor.value = `// Mounted 2D SVG Vector Asset: ${file.name}\nasm = load_svg("${file.name}", ppu=100)\nrig = asm | rig_from_parts(name="imported_svg_2d")\nclip = rig | animate(name="preview", duration=1.5, fps=30, loop=true) | lint(swept_collision=false)`;
+        toast("Mounted SVG in WASM VFS", `${file.name} · ${kb} KB`);
+      } else {
+        editor.value = `// Mounted Forma / Hullyeah GLB: ${file.name}\nasm = load("${file.name}")\nrig = asm | rig_from_parts(name="imported_rig")\nclip = rig | animate(name="preview", duration=2.0, fps=30, loop=true) | turntable(turns=1, axis=z)`;
+        toast("Mounted GLB in WASM VFS", `${file.name} · ${kb} KB`);
+      }
+      syncGutter();
+      runEval({ animateSwap: true });
+    }
+
+    glbUpload.addEventListener("change", (e) => mountUploadedFile(e.target.files?.[0]));
+
+    let dragDepth = 0;
+    window.addEventListener("dragenter", (e) => {
+      e.preventDefault();
+      dragDepth++;
+      dropOverlay.classList.add("visible");
+    });
+    window.addEventListener("dragover", (e) => e.preventDefault());
+    window.addEventListener("dragleave", () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dropOverlay.classList.remove("visible");
+    });
+    window.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      dropOverlay.classList.remove("visible");
+      const file = [...(e.dataTransfer?.files || [])].find((f) => {
+        const low = f.name.toLowerCase();
+        return low.endsWith(".glb") || low.endsWith(".svg");
+      });
+      if (file) mountUploadedFile(file);
+    });
+
+    initWasm().catch((err) => {
+      statusDot.classList.add("error");
+      wasmStatus.textContent = "Serve over HTTP";
+      consoleEl.textContent = `Run \`python3 -m http.server 8080\` from the bonedry repo root and open http://localhost:8080/web/index.html\n\n${err.message}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bonedry-core",
+    "crates/bonedry-bind",
+    "crates/bonedry-solve",
+    "crates/bonedry-motion",
+    "crates/bonedry-lint",
+    "crates/bonedry-render",
+    "crates/bonedry-export",
+    "crates/bonedry-cli",
+    "crates/bonedry-wasm",
+    "addons/bonedry-robotics",
+    "addons/bonedry-puffer",
+    "addons/bonedry-usd",
+    "addons/bonedry-ue",
+    "addons/bonedry-godot",
+    "addons/bonedry-unity",
+    "addons/bonedry-spine",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/wrong-nebula/bonedry"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+
+bonedry-core = { path = "crates/bonedry-core" }
+bonedry-bind = { path = "crates/bonedry-bind" }
+bonedry-solve = { path = "crates/bonedry-solve" }
+bonedry-motion = { path = "crates/bonedry-motion" }
+bonedry-lint = { path = "crates/bonedry-lint" }
+bonedry-render = { path = "crates/bonedry-render" }
+bonedry-export = { path = "crates/bonedry-export" }
+bonedry-robotics = { path = "addons/bonedry-robotics" }
+bonedry-puffer = { path = "addons/bonedry-puffer" }
+bonedry-usd = { path = "addons/bonedry-usd" }
+bonedry-ue = { path = "addons/bonedry-ue" }
+bonedry-godot = { path = "addons/bonedry-godot" }
+bonedry-unity = { path = "addons/bonedry-unity" }
+bonedry-spine = { path = "addons/bonedry-spine" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

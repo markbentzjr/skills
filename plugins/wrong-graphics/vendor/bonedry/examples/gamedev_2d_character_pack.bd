@@ -1,0 +1,27 @@
+// 2D Gamedev Combat Pack: socket + 4 packed clips (slash, idle, walk, run) + hitbox + smear + XPBD cloak
+rig = biped_2d("hero_2d", height=1.75)
+  | socket("weapon_R", parent="forearm_R", at=(0.24, 0.0), angle=0)
+
+idle = rig
+  | animate(name="idle", duration=1.4, fps=30, loop=true)
+  | idle_breathe(amp=1.0)
+  | cloth_sim(wind=(-0.3, 0.0), gust=0.25, substeps=6, iterations=5)
+
+walk = rig
+  | animate(name="walk", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.4, stride=0.68)
+  | cloth_sim(wind=(-1.1, 0.0), gust=0.55, substeps=6, iterations=5)
+
+run = rig
+  | animate(name="run", duration=0.7, fps=30, loop=true)
+  | run_cycle(speed=3.4, stride=1.25)
+  | cloth_sim(wind=(-2.0, 0.0), gust=0.7, substeps=6, iterations=5)
+
+slash = rig
+  | animate(name="slash_attack", duration=0.68, fps=30, loop=false)
+  | swing_attack(arm="right", damage=30, radius=0.26)
+  | swap_slot("slot_head", at=0.16, attachment="battle_cry")
+  | cloth_sim(wind=(-1.4, 0.0), gust=0.6, substeps=8, iterations=6)
+
+pack = pack_clips([slash, idle, walk, run])
+  | lint(swept_collision=false)

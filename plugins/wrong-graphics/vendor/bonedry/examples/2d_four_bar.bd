@@ -1,0 +1,18 @@
+// Exact 2D 5-12-13 Grashof closed-loop 4-bar crank-rocker linkage solved via SE(2) XPBD
+asm = assembly_2d()
+  | part_rect("ground", size=(0.34, 0.04), at=(0.12, 0.02), static=true, z_order=0, color=(0.25, 0.28, 0.34))
+  | part_rect("crank", size=(0.024, 0.10), at=(0.0, 0.09), z_order=2, color=(0.88, 0.36, 0.16))
+  | part_rect("coupler", size=(0.26, 0.022), at=(0.12, 0.19), angle=22.619865, z_order=3, color=(0.24, 0.62, 0.85))
+  | part_rect("rocker", size=(0.024, 0.20), at=(0.24, 0.14), z_order=1, color=(0.32, 0.76, 0.42))
+
+rig = asm
+  | rig_2d(root="ground", name="four_bar_2d", density=120, gravity=(0, 0))
+  | joint("j_crank", parent="ground", child="crank", type="revolute", at=(0.0, 0.04))
+  | joint("j_coupler", parent="crank", child="coupler", type="revolute", at=(0.0, 0.14))
+  | joint("j_rocker", parent="ground", child="rocker", type="revolute", at=(0.24, 0.04))
+  | loop_pin("close_loop", a="coupler", b="rocker", at=(0.24, 0.24))
+
+clip = rig
+  | animate(name="crank_cycle_2d", duration=2.0, fps=30, loop=true)
+  | actuate("j_crank", from=0, to=360, continuous=true)
+  | lint(swept_collision=false)

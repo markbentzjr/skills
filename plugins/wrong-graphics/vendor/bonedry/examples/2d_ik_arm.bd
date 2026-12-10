@@ -1,0 +1,12 @@
+// 2D Articulated 3-Bone Arm tracking a closed 2D loop via SDLS Jacobian IK
+rig = skeleton_2d("arm_2d")
+  | bone("base", head=(0.0, 0.0), tail=(0.0, 0.12), z_order=0, radius=0.04, color=(0.24, 0.28, 0.34))
+  | bone("upper", parent="base", head=(0.0, 0.12), tail=(0.0, 0.42), z_order=1, radius=0.028, color=(0.86, 0.56, 0.18))
+  | bone("forearm", parent="upper", head=(0.0, 0.42), tail=(0.28, 0.42), z_order=2, radius=0.024, color=(0.24, 0.58, 0.84))
+  | bone("hand", parent="forearm", head=(0.28, 0.42), tail=(0.42, 0.42), z_order=3, radius=0.020, color=(0.82, 0.26, 0.22))
+
+clip = rig
+  | animate(name="reach_2d", duration=2.0, fps=30, loop=true)
+  | ik_track("hand", path=[(0.40, 0.38), (0.30, 0.56), (0.22, 0.26), (0.40, 0.38)], solver="sdls")
+  | smooth(halflife=0.05)
+  | lint(swept_collision=false)

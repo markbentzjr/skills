@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "wrong-graphics": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/vendor/planner/gateway.py",
+        "--output",
+        "${CLAUDE_PLUGIN_ROOT}/output"
+      ],
+      "env": {
+        "STACK_REPOS": "${CLAUDE_PLUGIN_ROOT}/vendor"
+      }
+    }
+  }
+}

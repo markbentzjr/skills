@@ -1,0 +1,75 @@
+{
+  "name": "bonedry-3d",
+  "version": "0.2.0",
+  "description": "1.2 MB native / 1.6 MB WASM pure-Rust headless 3D & 2D rigging, physics, kinematics & procedural animation engine for AI agents — CLI, WASM library, and 4-tool MCP server.",
+  "license": "MIT OR Apache-2.0",
+  "author": "wrong-nebula",
+  "type": "module",
+  "main": "./lib/runtime.mjs",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/runtime.mjs",
+      "default": "./lib/runtime.mjs"
+    },
+    "./bonedry.wasm": "./wasm/bonedry.wasm",
+    "./wasm/bonedry.wasm": "./wasm/bonedry.wasm"
+  },
+  "bin": {
+    "bonedry": "bin/bonedry.mjs",
+    "bonedry-3d": "bin/bonedry.mjs",
+    "bonedry-mcp": "bin/bonedry-mcp.mjs",
+    "bonedry-3d-mcp": "bin/bonedry-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "wasm/bonedry.wasm",
+    "README.md"
+  ],
+  "scripts": {
+    "build:wasm": "RUSTFLAGS=\"--remap-path-prefix=$HOME=/home\" cargo build --release --target wasm32-unknown-unknown --manifest-path ../Cargo.toml -p bonedry-wasm && cp ../target/wasm32-unknown-unknown/release/bonedry_wasm.wasm wasm/bonedry.wasm",
+    "test": "node test/smoke.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "3d",
+    "2d",
+    "rigging",
+    "physics",
+    "kinematics",
+    "animation",
+    "xpbd",
+    "ik",
+    "skinning",
+    "spine",
+    "svg",
+    "spritesheet",
+    "robotics",
+    "mujoco",
+    "mjcf",
+    "urdf",
+    "usd",
+    "gltf",
+    "glb",
+    "mcp",
+    "ai-agents",
+    "wasm",
+    "rust",
+    "bonedry"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wrong-nebula/bonedry.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/wrong-nebula/bonedry#readme",
+  "bugs": {
+    "url": "https://github.com/wrong-nebula/bonedry/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,37 @@
+[package]
+name = "bonedry-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bonedry"
+path = "src/main.rs"
+
+[features]
+default = ["robotics", "puffer", "usd", "ue", "godot", "unity", "spine"]
+robotics = ["dep:bonedry-robotics"]
+puffer = ["dep:bonedry-puffer"]
+usd = ["dep:bonedry-usd"]
+ue = ["dep:bonedry-ue"]
+godot = ["dep:bonedry-godot"]
+unity = ["dep:bonedry-unity"]
+spine = ["dep:bonedry-spine"]
+
+[dependencies]
+bonedry-core = { workspace = true }
+bonedry-bind = { workspace = true }
+bonedry-solve = { workspace = true }
+bonedry-motion = { workspace = true }
+bonedry-lint = { workspace = true }
+bonedry-render = { workspace = true }
+bonedry-export = { workspace = true }
+bonedry-robotics = { workspace = true, optional = true }
+bonedry-puffer = { path = "../../addons/bonedry-puffer", default-features = false, optional = true }
+bonedry-usd = { workspace = true, optional = true }
+bonedry-ue = { workspace = true, optional = true }
+bonedry-godot = { workspace = true, optional = true }
+bonedry-unity = { workspace = true, optional = true }
+bonedry-spine = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

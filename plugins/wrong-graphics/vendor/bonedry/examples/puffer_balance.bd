@@ -1,0 +1,7 @@
+// Foot-Scrambling Push-Recovery Balance rolled out natively in pure Rust/WASM
+// from a PufferLib-trained 2x64 PPO neural network policy (zero PyTorch at runtime!)
+rig = humanoid_balance_rig("balance_walker")
+clip = rig
+  | animate(name="push_recovery_4hits", duration=8.0, fps=30, loop=false)
+  | policy_rollout("policies/balance_ppo.bdpol.json", seed=42, shove_scale=0.65, label="4 Hits")
+  | lint(swept_collision=false, ldlj=false)

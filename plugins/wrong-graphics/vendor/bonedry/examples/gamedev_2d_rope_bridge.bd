@@ -1,0 +1,8 @@
+// 2D 2-end pinned XPBD suspension rope bridge swaying under gravity & center impulse
+rig = rope_2d("bridge_2d", from=(-1.2, 1.15), to=(1.2, 1.15), segments=10, radius=0.036, pin_end=true)
+  | ground_plane(y=0.0, friction=0.8, restitution=0.1)
+
+clip = rig
+  | animate(name="bridge_sway", duration=1.8, fps=60, loop=false)
+  | simulate(gravity=(0, -9.81), substeps=20, impulses=[("seg_4", (0.0, -3.5)), ("seg_5", (0.0, -3.5))])
+  | lint(swept_collision=false)

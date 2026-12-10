@@ -1,0 +1,4 @@
+// BVH Motion Capture Import + Automated Denoise, Ground-Clamp & Foot-Lock Cleanup
+clean_walk = load_bvh("mocap_walk.bvh", up="y", normalize_names=true)
+  | clean_mocap(denoise=3, foot_lock=true, foot_thresh=0.055, ground_z=0.0, loop_blend=true)
+  | lint(swept_collision=false)

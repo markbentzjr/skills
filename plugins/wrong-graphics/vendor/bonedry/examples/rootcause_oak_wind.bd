@@ -1,0 +1,7 @@
+// RootCause-compatible branching oak tree rigged with GVB + CoR and periodic harmonic wind sway
+rig = tree_rig("oak", res=32, stiffness=0.5, cor=true, mode="cor")
+
+clip = rig
+  | animate(name="breeze", duration=2.0, fps=30, loop=true)
+  | wind_sway(speed=5.5, gust_hz=0.5, dir=(1, 0.25, 0))
+  | lint(swept_collision=false)

@@ -1,0 +1,9 @@
+[package]
+name = "bonedry-usd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+serde = { workspace = true }

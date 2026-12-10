@@ -1,0 +1,18 @@
+// 3-DOF articulated robot arm tracking a closed 3D trajectory via Buss & Kim SDLS IK
+asm = assembly()
+  | part_cyl("base", r=0.10, h=0.06, at=(0, 0, 0.03), color=(0.22, 0.25, 0.30))
+  | part_box("shoulder", size=(0.06, 0.06, 0.24), at=(0, 0, 0.18), color=(0.86, 0.56, 0.18))
+  | part_box("elbow", size=(0.24, 0.05, 0.05), at=(0.12, 0, 0.30), color=(0.24, 0.58, 0.84))
+  | part_box("wrist", size=(0.14, 0.04, 0.04), at=(0.31, 0, 0.30), color=(0.82, 0.26, 0.22))
+
+rig = asm
+  | rig_from_parts(root="base", name="sdls_robot_arm", density=2700)
+  | joint("j_yaw", parent="base", child="shoulder", type="hinge", anchor=(0, 0, 0.06), axis=(0, 0, 1))
+  | joint("j_pitch", parent="shoulder", child="elbow", type="hinge", anchor=(0, 0, 0.30), axis=(0, 1, 0), range=(-120, 120))
+  | joint("j_wrist", parent="elbow", child="wrist", type="hinge", anchor=(0.24, 0, 0.30), axis=(0, 1, 0), range=(-110, 110))
+
+clip = rig
+  | animate(name="reach_arc", duration=2.0, fps=30, loop=true)
+  | ik_track("wrist", tip=(0.07, 0, 0), path=[(0.30, 0.0, 0.32), (0.24, 0.16, 0.40), (0.28, -0.14, 0.26), (0.30, 0.0, 0.32)])
+  | smooth(halflife=0.08)
+  | lint(swept_collision=false)

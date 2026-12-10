@@ -1,0 +1,21 @@
+// 3D Articulated 15-Link Quadruped Wolf — Gallop & Trot Gait Pack with State Machine
+rig = quadruped_rig("wolf_3d")
+
+gallop = rig
+  | animate(name="gallop", duration=0.55, fps=30, loop=true)
+  | quadruped_gait("gallop", speed=4.8)
+
+trot = rig
+  | animate(name="trot", duration=0.75, fps=30, loop=true)
+  | quadruped_gait("trot", speed=2.2)
+
+pack = pack_clips([gallop, trot])
+  | state_machine(
+      name="QuadrupedSM",
+      entry="trot",
+      transitions=[
+        ("trot", "gallop", 0.20, "speed > 3.5"),
+        ("gallop", "trot", 0.22, "speed <= 3.5")
+      ]
+    )
+  | lint(swept_collision=false)

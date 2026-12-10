@@ -1,0 +1,19 @@
+// Exact 5-12-13 Grashof closed-loop 4-bar crank-rocker linkage (s+l = 0.36 < p+q = 0.44)
+// Solved via Müller (2020) rigid-body XPBD with < 1e-5 m loop-closure residual
+asm = assembly()
+  | part_box("ground", size=(0.32, 0.04, 0.04), at=(0.12, 0, 0.02), color=(0.25, 0.28, 0.34))
+  | part_box("crank", size=(0.024, 0.024, 0.10), at=(0.0, 0, 0.09), color=(0.88, 0.36, 0.16))
+  | part_box("coupler", size=(0.26, 0.022, 0.022), at=(0.12, 0, 0.19), rot=(0, -22.619865, 0), color=(0.24, 0.62, 0.85))
+  | part_box("rocker", size=(0.024, 0.024, 0.20), at=(0.24, 0, 0.14), color=(0.32, 0.76, 0.42))
+
+rig = asm
+  | rig_from_parts(root="ground", name="four_bar_crank_rocker", density=2700)
+  | joint("j_crank", parent="ground", child="crank", type="hinge", anchor=(0.0, 0, 0.04), axis=(0, 1, 0))
+  | joint("j_coupler", parent="crank", child="coupler", type="hinge", anchor=(0.0, 0, 0.14), axis=(0, 1, 0))
+  | joint("j_rocker", parent="ground", child="rocker", type="hinge", anchor=(0.24, 0, 0.04), axis=(0, 1, 0))
+  | loop_connect("close_loop", a="coupler", anchor_a=(0.13, 0, 0), b="rocker", anchor_b=(0, 0, 0.10))
+
+clip = rig
+  | animate(name="crank_cycle", duration=2.0, fps=30, loop=true)
+  | actuate("j_crank", from=0, to=360, continuous=true)
+  | lint(swept_collision=false)

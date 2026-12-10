@@ -1,0 +1,12 @@
+[package]
+name = "bonedry-solve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bonedry-core = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+bonedry-bind = { workspace = true }

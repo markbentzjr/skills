@@ -1,0 +1,17 @@
+{
+  "name": "wrong-graphics",
+  "displayName": "Wrong.Systems Graphics Stack (Combined Plugin)",
+  "version": "0.2.1",
+  "description": "Combined plugin bundling the Wrong.Systems Goal Planner (`achieve` MCP gateway) with the full vendored 2D/3D engine stack: Clipen (2D/SVG/vector CAD), Sculta (B-rep 3D modeling), Hullyeah (mesh conditioning/UV/collision), BoneDry (rigging/kinematics/animation), and Jolteon (path-traced rendering). Resolves deliverable DAGs backward with persistent worker pools and early-cutoff SHA-256 caching. Rootcause (terrain) is not yet public and is excluded.",
+  "author": {
+    "name": "WrongNebula (vendored by markbentzjr)",
+    "url": "https://wrong.systems"
+  },
+  "homepage": "https://wrong.systems/planner",
+  "repository": "https://github.com/wrong-nebula/planner",
+  "suggestedPrompts": [
+    "Author a G2-filleted 2D flange profile in Clipen, extrude it in Sculta, and path-trace a 512x512 studio still in Jolteon via achieve",
+    "Model an articulated two-part hinge in Sculta, bake ORM maps and UCX_* collision hulls in Hullyeah, animate 24 frames in BoneDry, and render verified views",
+    "Render a Clipen SVG logo extruded through Sculta as a Jolteon turntable contact sheet"
+  ]
+}

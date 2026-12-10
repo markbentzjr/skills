@@ -1,0 +1,29 @@
+// 3D Combat Hero: GVB+CoR biped + weapon socket + XPBD cape + upper-body slash layered onto run + 3-clip pack
+rig = biped_rig("hero_combat", res=28, stiffness=0.55, cor=true, mode="cor")
+  | socket("weapon_R", parent="forearm_R", at=(0.0, 0.0, -0.22))
+  | cloth_cape("cape", attach="chest", width_top=0.38, width_bottom=0.66, length=0.92, cols=6, rows=8, color=(0.76, 0.16, 0.18))
+
+idle = rig
+  | animate(name="idle", duration=1.4, fps=30, loop=true)
+  | idle_breathe(amp=1.0)
+  | cloth_sim(wind=(-0.3, 0.0, 0.0), gust=0.2, substeps=6, iterations=5)
+
+run = rig
+  | animate(name="run", duration=0.72, fps=30, loop=true)
+  | run_cycle(speed=3.0, stride=1.15)
+
+slash = rig
+  | animate(name="slash", duration=0.72, fps=30, loop=false)
+  | swing_attack(arm="right", damage=30, radius=0.24)
+
+hit = rig
+  | animate(name="hit_react", duration=0.55, fps=30, loop=false)
+  | hit_react(dir=(-1, 0, 0), strength=1.0)
+  | cloth_sim(wind=(1.2, 0.0, 0.0), gust=0.4, substeps=6, iterations=5)
+
+run_slash = run
+  | additive_layer(slash, mask=["spine", "chest", "head", "upper_arm_R", "forearm_R"], weight=1.0, name="run_slash")
+  | cloth_sim(wind=(-1.6, 0.15, 0.0), gust=0.6, substeps=6, iterations=5)
+
+pack = pack_clips([run_slash, idle, hit])
+  | lint(swept_collision=false)

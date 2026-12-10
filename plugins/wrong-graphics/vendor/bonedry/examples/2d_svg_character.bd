@@ -1,0 +1,25 @@
+// Multi-layer SVG vector character: elliptical arcs (A), smooth Béziers (S/T),
+// <g> style inheritance, CoR 2D skinning, 2-bone IK constraint, and secondary cloth scarf
+art = load_svg("2d_svg_character.svg", ppu=100, refine=0.06)
+
+rig = skeleton_2d("svg_knight")
+  | bone("pelvis", head=(1.20, 0.78), tail=(1.20, 1.12))
+  | bone("torso", parent="pelvis", head=(1.20, 1.12), tail=(1.20, 1.50))
+  | bone("head", parent="torso", head=(1.20, 1.50), tail=(1.20, 1.80))
+  | bone("scarf_1", parent="torso", head=(1.08, 1.44), tail=(0.76, 1.14))
+  | bone("scarf_2", parent="scarf_1", head=(0.76, 1.14), tail=(0.56, 0.62))
+  | bone("arm_upper", parent="torso", head=(1.48, 1.35), tail=(1.92, 1.35))
+  | bone("arm_fore", parent="arm_upper", head=(1.92, 1.35), tail=(2.26, 1.35))
+  | ik_constraint_2d("arm_ik", bones=["arm_upper", "arm_fore"], solver="2bone", bend="ccw")
+  | bind_skin_2d(mesh="scarf_mesh", bones=["torso", "scarf_1", "scarf_2"], method="geodesic", res=32, stiffness=0.80, mode="cor")
+  | bind_skin_2d(mesh="torso_hull", bones=["pelvis", "torso"], method="geodesic", res=32, mode="cor")
+  | bind_skin_2d(mesh="helmet_dome", bones=["head"], method="geodesic", res=24, mode="cor")
+  | bind_skin_2d(mesh="arm_upper", bones=["arm_upper"], method="geodesic", res=24, mode="cor")
+  | bind_skin_2d(mesh="arm_fore", bones=["arm_fore"], method="geodesic", res=24, mode="cor")
+
+clip = rig
+  | animate(name="knight_salute", duration=1.5, fps=30, loop=true)
+  | ik_track("arm_fore", tip=(0.34, 0.0), path=[(2.10, 1.20), (1.98, 1.72), (1.76, 1.66), (2.10, 1.20)])
+  | secondary_chain(links=["scarf_1", "scarf_2"], halflife=0.14, gravity=(0, -0.4), wind=(-1.2, 0.1))
+  | smooth(halflife=0.05)
+  | lint(swept_collision=false, skin_fold=true)

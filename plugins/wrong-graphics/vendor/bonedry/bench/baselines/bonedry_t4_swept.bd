@@ -1,0 +1,13 @@
+asm = assembly()
+  | part_box("base", size=(0.14, 0.14, 0.06), at=(0, 0, 0.03))
+  | part_box("arm", size=(0.30, 0.04, 0.04), at=(0.15, 0, 0.10))
+  | part_box("post", size=(0.06, 0.06, 0.28), at=(0.20, 0.16, 0.14))
+rig = asm
+  | rig_from_parts(root="base", name="swept_safe")
+  | auto_inertia(density=2700)
+  | joint("j_arm", parent="base", child="arm", type="hinge", anchor=(0, 0, 0.10), axis=(0, 0, 1), range=(-120, 120))
+  | joint("j_post", parent="base", child="post", type="fixed", anchor=(0.20, 0.16, 0.0))
+clip = rig
+  | animate(name="sweep", duration=1.5, fps=20, loop=false)
+  | actuate("j_arm", from=0, to=-60, ease="smoothstep", cyclic=false)
+  | lint(swept_collision=true)
