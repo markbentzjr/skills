@@ -2,13 +2,13 @@
   "hooks": {
     "UserPromptSubmit": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\"",
             "powershell": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\"",
             "shell": "bash",
-            "timeout": 2,
             "async": false
           }
         ]
