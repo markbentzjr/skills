@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\"",
-            "powershell": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\"",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\" 2>/dev/null || python \"$(ls -t \"$APPDATA\"/devin/cli/plugins_cache/cache/*wrong-graphics*/*/hooks/jit_router.py 2>/dev/null | head -1)\" 2>/dev/null || true",
+            "powershell": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/jit_router.py\"; if ($LASTEXITCODE -ne 0) { $f = Get-ChildItem \"$env:APPDATA\\devin\\cli\\plugins_cache\\cache\\*wrong-graphics*\\*\\hooks\\jit_router.py\" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName; if ($f) { python $f } }; exit 0",
             "shell": "bash",
             "async": false
           }

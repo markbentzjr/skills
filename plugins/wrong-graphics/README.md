@@ -21,6 +21,26 @@ vendor/              full upstream sources, sibling layout the gateway
 output/              gateway render/cache output dir (created at runtime)
 ```
 
+## Installing on Devin CLI
+
+Devin CLI does not expand `${CLAUDE_PLUGIN_ROOT}` inside hook commands, so
+`hooks/hooks.json` resolves `jit_router.py` by falling back to the newest copy
+found under `%APPDATA%\devin\cli\plugins_cache\cache\*wrong-graphics*\` — no
+post-install step is required, and the hook fails open (exit 0, no output) if
+the script cannot be found.
+
+If a prompt is ever blocked with `can't open file 'C:\hooks\jit_router.py'`,
+the installed copy predates this fallback: rewrite both `command` and
+`powershell` in the installed `hooks/hooks.json` to use the absolute path to
+that copy's `hooks\jit_router.py`, or re-copy this repo's `hooks/hooks.json`
+over it.
+
+Verify after install:
+
+    echo {"prompt":"test"} | python <installed-plugin>/hooks/jit_router.py
+
+Expected: `{}` or JSON output — never a "can't open file" error.
+
 ## Engine binaries
 
 The gateway looks for `vendor/<engine>/target/release/<bin>` (or on `PATH`,
