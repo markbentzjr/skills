@@ -6,7 +6,7 @@ Personal agent skill collection.
 
 - **ego-a-website** — open a website with ego-browser and always leave it
   visible in Ego Lite for the user.
-- **zerg-max-effort** — coordinate resource-aware parallel work for prototype-first builds.
+- **zerg-max-effort** — coordinate maximum-effort parallel implementation, integration, and verification.
 
 ## Plugins
 
