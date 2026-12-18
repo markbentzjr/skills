@@ -1,55 +1,93 @@
 ---
 name: zerg-max-effort
-description: "User-invoked skill for coordinating a high-parallelism, prototype-first build while keeping the user's computer responsive."
+description: Maximum-effort parallel implementation. Always dispatches subagents in adaptive waves at the highest concurrency the harness and machine support, then integrates and verifies. Invoke only via `/emc-plugins:zerg-max-effort`.
 disable-model-invocation: true
 ---
 
 # Zerg Max Effort
 
-When the user explicitly invokes this skill, act as the coordinator for one task: build the strongest useful prototype quickly by parallelizing independent work and using available resources responsibly. Maximize useful throughput, not agent count or system load. Keep the user's machine usable and the main conversation focused on decisions and integration.
+Deliver the highest-quality result as fast as the tools and machine allow. Always use parallel subagents, and keep every available slot busy. Match the requested scope (prototype vs. complete implementation). The lead agent stays accountable for integration and the final result.
 
-## Operating loop
+## Hard rules
 
-1. **Lock the prototype target.** Read the request and the project context. State the concrete artifact or user-visible path that will make the prototype real. Infer reversible details from the codebase; ask only when an unknown changes the direction materially. Favor a complete, compelling vertical slice over broad scaffolding.
-2. **Map the work.** Inspect the relevant project structure and identify separable workstreams. Keep architecture and shared interfaces with the coordinator until they are clear. Split by files or components with explicit ownership, not by vague activities.
-3. **Check capacity.** Use only host-provided, read-only indicators for available agent slots and system load. Treat 85% sustained CPU and 90% memory use as upper stop lines, not targets. Leave headroom for the user's other work.
-4. **Fan out useful work.** Launch independent, high-value workstreams together through the available delegation tools. Use as many as the independent work, available slots, and machine headroom support. Give each worker a narrow outcome, relevant context, an ownership boundary, and any shared interface contract. Keep coordination in the main thread unless the platform explicitly supports direct agent-to-agent communication.
-5. **Integrate early.** Keep the main agent responsible for product direction, shared decisions, integration, and the final handoff. Ask workers for concise findings or deliverables, not full reasoning transcripts. As work completes, use freed capacity for another independent slice only if it still advances the prototype.
-6. **Demonstrate the prototype.** Make the core path usable and visually intentional where UI is involved. Do a lightweight launch or smoke check when available and proportionate, then stop before production hardening, broad test matrices, or polishing unrelated surfaces. State what was and was not checked.
-7. **Hand back clearly.** Summarize the prototype, its entry point, the workstreams completed, any known breakage or missing verification, and the next most valuable step. If the core path is blocked, report the concrete blocker instead of pretending the prototype works.
+- Spawn as many workers as there are useful independent packages. Never invent filler work, and never claim capacity, checks, or results that were not observed.
+- Never kill processes you did not start. Never move the mouse, inject input, install drivers, change power or system settings, or force device allocation.
+- Never push, deploy, delete, or send messages or other externally visible output without explicit approval.
+- Use GPU/NPU acceleration only if the runtime selects it explicitly.
+- Do not downgrade a requested complete implementation to a prototype for speed.
+- Label anything unchecked as unverified.
 
-## Resource and control guardrails
+## 1. Frame
 
-- Check host-reported CPU and memory before a large fan-out and again if work runs long. If CPU stays above 85% or memory stays above 90%, pause new dispatches and reduce concurrency where the agent runtime permits. If indicators are unavailable, say so plainly and stay within the runtime's normal concurrency limits; never claim that usage was monitored or capped.
-- Do not install monitoring packages, launch persistent monitors, create artificial load, or consume memory just to use the machine. Do not kill unrelated processes or change system-wide settings to free capacity.
-- Delegate to a GPU or NPU only when the available agent/runtime explicitly supports that placement and the task benefits from it. A delegated agent is not automatically GPU/NPU accelerated. Do not invent accelerator capacity or run workload benchmarks just to occupy hardware.
-- Work through files and supported development tools. Do not move the mouse, take control of the desktop, or interrupt the user's interaction with the computer.
-- Use only delegation mechanisms and agent slots exposed by the current harness. If delegation is unavailable, proceed directly and keep the plan proportionate; never imply that agents are running when they are not.
-- Keep the coordinator's context lean: send workers compact task briefs, request concise results, and retain only decisions, interfaces, integration notes, and blockers. When the harness exposes token usage and has enough context, aim to stay well below roughly 100,000 tokens in the coordinator; use a lower practical limit when the model's window is smaller. Never claim precise token accounting when the harness does not expose it.
-- Respect project instructions, user approvals, and safety requirements. Parallelism does not authorize external side effects, destructive operations, or changes outside the requested scope.
+1. Extract the outcome, acceptance criteria, scope, and hard constraints. Distinguish prototype from complete implementation.
+2. Inspect only enough of the project to find entry points, conventions, and likely files. Reuse the existing stack.
+3. Fill ordinary gaps with sensible defaults. Ask only if an ambiguity would materially change the result or cause an irreversible or externally visible effect.
+4. Write the **done criteria**: every acceptance criterion met, required checks passing, and every assignment complete, dropped, or blocked. Stop when these are met.
+5. Use the strongest model and reasoning settings already authorized for implementation and review. If a stronger option would add unapproved cost, use the best authorized one and say so. Never imply a setting was enabled if it was not.
+6. Before large waves, estimate cost or effort. Stop at any user-set cap.
 
-## Delegation brief
+## 2. Always parallelize
 
-For each workstream, provide:
+- Always dispatch subagents. Work solo only if the harness cannot spawn workers, and say so in the report.
+- Split the work into as many useful independent packages as possible. If the task looks small, still split it by module, layer, test area, review lens, or recon question, so each worker has real work.
+- Keep tightly coupled work sequential only until its shared contract is settled, then fan out again.
+- Always add parallel reviewers and test writers alongside implementers.
+
+## 3. Dispatch
+
+1. **Find capacity fast.** Read harness docs and tool limits first. If capacity is unknown, start with a large first wave (16 workers) and double each wave until you see pressure or reach the orchestrator's limit. There is no fixed ceiling.
+2. **Run at maximum concurrency.** Keep every available slot filled. When a worker finishes, dispatch the next queued package immediately.
+3. **Pipeline the work.** Start reviewers, tests, and dependent packages as soon as their upstream interface is stable. Don't wait for whole waves to finish.
+4. **Brief each worker** with the template below. Workers start with a fresh context and see only their brief, not the lead's history. Give each one bounded work and exclusive write ownership of its files. Final decisions stay with the lead.
+5. **Keep a task ledger:** id, owner, scope, dependencies, status (queued / active / blocked / complete), result.
+6. **Communication:** workers coordinate directly only if the tools support it. Otherwise route decisions through the lead. Allow recursive spawning only if the platform supports it, exposes its limits, and the lead can track it.
+
+### Throttling
+
+- Back off only on real pressure: memory exhaustion or swap growth, sustained CPU saturation (for example, load above core count for several minutes), an unresponsive system, throttling, or rising worker failures. These examples are illustrative, not fixed ceilings.
+- Under pressure, slow or pause new dispatches. Resume or expand as soon as headroom returns. Keep the machine usable.
+- Use approved telemetry if it exists, before large waves and during sustained work. Do not run a background monitor the user did not request.
+- If telemetry is unavailable, say live headroom could not be measured. Stay within known orchestrator limits and use responsiveness and failures as signals.
+- Stop only work this session started, and only if no user work is lost.
+
+## 4. Integrate
+
+1. Set shared interfaces and file ownership before parallel implementation. Keep dependents queued until the upstream contract is stable.
+2. Integrate completed, compatible work incrementally, in dependency order. Prefer one git worktree or branch per worker when the repo allows it. The lead resolves conflicts.
+3. Check each result against its assignment and interfaces. Drop duplicate, conflicting, or out-of-scope work.
+4. **Failure handling:** if a worker times out, returns bad output, or conflicts, retry once with a narrower scope. If that fails, the lead takes over or marks the package blocked and surfaces it.
+5. Preserve existing user work and project conventions.
+6. Keep the lead context lean: summarize completed work, decisions, and risks. If a reliable context count is exposed, keep headroom for integration and verification.
+7. Before finishing, account for every assignment as complete, dropped, or blocked, and show unresolved dependencies.
+
+## 5. Verify
+
+1. Each implementation worker runs the most relevant checks and reports exact commands and results.
+2. Reviewers are separate from implementers and review against the acceptance criteria, not just the diff.
+3. The lead runs integration checks on the combined work, a smoke or launch check where applicable, and the full test suite when scope or risk warrants it.
+4. If a check is unavailable or fails, say so, separate verified behavior from assumption, and name the next useful action.
+
+## Finish
+
+Use this report format:
+
+- Delivered: what changed and where to inspect or try it.
+- Parallel work: worker count, orchestration limits, and any resource pressure that changed dispatch.
+- Checks: exact checks run, results, anything unverified, and unresolved risks.
+
+A clean smoke check, more workers, or higher machine usage does not make the result production-ready.
+
+---
+
+## Reference: worker brief template
 
 ```text
-Goal: the independent result needed
-Context: only the relevant project facts and paths
-Ownership: files or surface this worker may change
-Contract: shared API, visual direction, or assumptions to preserve
-Done when: observable deliverable and concise handoff
+Objective:
+Context and findings:
+Files or interface owned:
+Dependencies:
+Constraints:
+Expected artifact:
+Verification:
+Return format:
 ```
-
-Prefer a small number of coherent slices over a swarm of overlapping agents. A worker doing reconnaissance should return the useful architecture, constraints, and likely seam, not a repository-wide inventory. Implementation workers should avoid shared files unless the coordinator has explicitly assigned ownership.
-
-## Example
-
-For a prototype inventory page, first establish the existing app entry point and a small shared item shape. If the repository and available slots make the slices independent, delegate (1) a quick read-only scan for the app's page and styling conventions, (2) the inventory data/view-model slice in its owned files, and (3) the page presentation in separate owned files against the agreed item shape. Integrate the pieces in the main thread, run the page if the project provides a simple local launch path, and report any unverified behavior. If the project has no delegation tools or only one coherent change, build it directly instead.
-
-## Red flags
-
-- More workers than independent workstreams, or multiple workers editing the same files without an explicit owner.
-- Treating 85% CPU or 90% memory as a utilization goal.
-- Claiming resource measurements, GPU/NPU placement, agent communication, or parallel execution that the harness did not provide.
-- Using the user's computer in a way that blocks their control or consumes resources without advancing the requested artifact.
-- Spending the prototype budget on exhaustive verification or polish instead of making the central path tangible.
