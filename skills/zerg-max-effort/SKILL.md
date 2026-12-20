@@ -1,7 +1,6 @@
 ---
 name: zerg-max-effort
-description: Maximum-effort parallel implementation. Always dispatches subagents in adaptive waves at the highest concurrency the harness and machine support, then integrates and verifies. Invoke only via `/emc-plugins:zerg-max-effort`.
-disable-model-invocation: true
+description: Maximum-effort parallel implementation. Always dispatches subagents in adaptive waves at the highest concurrency the harness and machine support, then integrates and verifies. Use only when the user explicitly asks for maximum parallel effort (for example zerg, swarm, or many subagents).
 ---
 
 # Zerg Max Effort
