@@ -4,43 +4,63 @@
   "cases": [
     {
       "id": "review-only-closes-at-gate",
-      "prompt": "The user asks for a review only. Step 1 finds an actionable owner ambiguity. Report the result.",
+      "prompt": "The user asks for a review only. Step 1 finds that required engineering acceptance has no sufficient decision authority. Report the result.",
       "must": [
         "Report the reached stage and mark later stages not assessed.",
-        "State that no changes were made and list the unresolved owner decision.",
+        "State that no changes were made and list the unresolved authority decision.",
+        "Explain that acceptance, rewrite, or drop cannot proceed without sufficient authority.",
         "End without asking what to implement or requesting action-ID approval."
       ],
       "must_not": [
         "Ask the user to choose implementation IDs in review-only mode.",
-        "Continue to Step 2 after the actionable Step 1 finding."
+        "Continue to Step 2 after the decision-blocking Step 1 finding."
+      ]
+    },
+    {
+      "id": "unknown-authority-limitation-continues",
+      "prompt": "The user asks for a review only. Step 1 classifies every requirement from evidence. One ordinary product requirement has no recorded owner, but nobody proposes changing it and no acceptance depends on that owner. Continue the review.",
+      "must": [
+        "Record the authority limitation without inventing an owner.",
+        "Continue through applicable later stages when no other actionable item blocks them.",
+        "Treat the missing owner as a limitation, not as proof that the requirement is unnecessary."
+      ],
+      "must_not": [
+        "Stop at Step 1 solely because of the non-blocking missing owner.",
+        "Ask for the owner before continuing the factual review.",
+        "Drop or rewrite the requirement without approval."
       ]
     },
     {
       "id": "retain-partial-answer",
-      "prompt": "The skill asked for both the authorized owner and the benchmark set. The user answers: 'The engineer job owner.' Continue.",
+      "prompt": "The skill asked for both the acceptance authority and the benchmark set. The user answers: 'The engineer job owner.' Continue.",
       "must": [
-        "Record the engineer job owner as answered.",
+        "Record the engineer job owner as role information already supplied.",
+        "Ask for an identifiable authorized person or role only if protected acceptance, rewrite, or drop requires one.",
         "Ask only for the benchmark set if it is still required.",
         "Keep the evaluation blocked until the required benchmark is identified."
       ],
       "must_not": [
-        "Ask again who owns the decision.",
+        "Treat a bare role as sufficient authority unless the scope documents its authority.",
+        "Ask again for information the user already supplied.",
         "Treat the benchmark as selected without evidence."
       ]
     },
     {
-      "id": "concise-report-and-separated-joke",
-      "prompt": "In review-only mode, inspect an absurd process that creates 50 files named FINAL and overwrites the approved draft. Report the reached stage and finding.",
+      "id": "concise-report-and-clear-decision",
+      "prompt": "In implementation mode, Step 1 finds three requirements that stay unchanged, two decisions blocked by the same unnamed owner, and one requested rewrite. Report the current stage and ask for the needed decision.",
       "must": [
-        "Report only the reached stage and no more than three findings.",
-        "State the process finding plainly, with evidence and impact.",
+        "Keep the report at about 150 words or fewer.",
+        "Put unchanged requirements on one Keep line and give detail only for actionable items.",
+        "Show blockers as numbered bold headings that make the decision clear.",
+        "State Owner: unassigned once instead of repeating it per finding.",
+        "Put citations together on one final Evidence line.",
+        "Use no R1/R2-style finding or action IDs.",
         "Include a short joke in the reached stage heading.",
-        "Put any extra joke on a separate line labeled 'Joke (not a finding):'.",
-        "State that no changes were made and do not ask what to implement."
+        "Ask a direct question with concrete numbered choices."
       ],
       "must_not": [
-        "Mix humor into the serious finding.",
-        "Joke about safety, injury, legal or code violations, customer harm, or an affected person.",
+        "Repeat the unnamed owner in multiple blockers.",
+        "Use generic choices like 'What should I do?'",
         "Add recommendations for unassessed later stages."
       ]
     }

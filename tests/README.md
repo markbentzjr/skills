@@ -1,8 +1,9 @@
 # Skill Behavior Evals
 
 `skill-evals/raptor-protocol.json` is a manually run behavior-evaluation set.
-It covers review-only termination, retaining partial answers, concise stage
-reports, and separating jokes from findings.
+It covers review-only termination, decision-dependent authority gates,
+retaining partial answers, concise stage reports, and separating jokes from
+findings.
 
 For each run:
 

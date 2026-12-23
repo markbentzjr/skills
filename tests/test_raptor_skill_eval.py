@@ -7,18 +7,27 @@ SKILL_FILE = ROOT / "skills" / "raptor-protocol" / "SKILL.md"
 EVAL_FILE = Path(__file__).parent / "skill-evals" / "raptor-protocol.json"
 EXPECTED_CASES = {
     "review-only-closes-at-gate",
+    "unknown-authority-limitation-continues",
     "retain-partial-answer",
-    "concise-report-and-separated-joke",
+    "concise-report-and-clear-decision",
 }
 
 
-def test_raptor_skill_has_review_only_and_joke_contracts():
+def test_raptor_skill_has_review_only_and_concise_decision_contracts():
     skill = SKILL_FILE.read_text(encoding="utf-8")
 
     assert "use `review-only` mode" in skill
     assert "Do not ask what to implement." in skill
-    assert "Up to three highest-impact findings" in skill
-    assert "`Joke (not a finding):`" in skill
+    assert "about 150 words" in skill
+    assert "One `Keep:` line" in skill
+    assert "Numbered `###` headings" in skill
+    assert "Do not assign findings or actions IDs such as `R1`." in skill
+    assert "minimum decision authority sufficient" in skill
+    assert "identifiable authorized person or role" in skill
+    assert "Missing authority is actionable only when it prevents" in skill
+    assert "Unknown authority alone is a limitation" in skill
+    assert "group decision-blocking unnamed or unknown owners once under `Owner: unassigned`" in skill
+    assert "One final **Evidence:** line" in skill
     assert "Do not reopen the same choice." in skill
 
 
