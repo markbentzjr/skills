@@ -17,10 +17,11 @@ argument-hint: "[scope or outcome] [fix all]"
 - A bare invocation, such as `/skills:raptor-protocol` or `/emc-plugins:raptor-protocol`, means review the current workspace and its active task context. Inspect repository guidance, current changes, app or process docs, and relevant records to infer the outcome. Ask for an outcome only if the workspace gives no usable goal.
 - An explicit target narrows the review to that product, process, app, skill, or system and its direct dependencies.
 - The phrase `fix all` means run the full five-stage method on the relevant current-workspace context, then implement safe, reversible, in-scope actions without pausing for a choice at every stage. It does not authorize unrelated workspace changes, requirement rewrites without the authorized owner's approval, protected engineering writes, publication, external side effects, or hard-to-undo deletion.
-- If the user asks only to evaluate, plan, or review, produce a report and make no changes.
+- If the user asks only to evaluate, plan, or review, use `review-only` mode: make no changes, follow the stage gates, and close with the reached stage plus unresolved items. Do not ask what to implement. If missing facts block a safe verdict, ask only for the missing facts, retain answers already given, and close with the blocker if it remains unresolved.
+- Use `implementation` mode only when the user asks for changes or selects action IDs. Stage-gate approval prompts apply only in this mode.
 - Before Step 1, inventory the real parts, stages, handoffs, and evidence from files, code, drawings, app state, or records. Mark unmeasured times, costs, and usage `unknown`; distinguish an instrumented field from an observed measurement.
 - Run the five stages in order as separate decision gates. Assess one stage at a time and do not blend its findings with later stages.
-- Keep jokes in the stage headings. Keep findings plain, specific, and evidence-backed.
+- Keep a short joke in every reached stage heading. Keep serious findings plain, specific, and evidence-backed. For an especially egregious non-safety failure, add one separate `Joke (not a finding):` line addressed to the user. Never joke about injury, safety events, legal or code violations, customer harm, or the person affected.
 
 ## 1. Jedi Mind Trick (make requirements less dumb)
 
@@ -79,9 +80,11 @@ Done when every surviving step is marked `automate` or `leave manual`, with a re
 ## Stage gates and implementation
 
 - In ordinary review mode, finish the current stage before deciding whether to advance. If that stage has one or more actionable items, report only completed stages and the current stage, then stop. Mark later stages `not assessed`; do not speculate about their actions.
+- In `review-only` mode, that stop is the end of the report, not a request for implementation approval. State that no changes were made and list unresolved items without asking the user to select action IDs.
 - If the current stage has no actionable item, say `No action` for that stage and continue to the next stage. Complete the report only after all five stages have no unresolved actionable item.
 - An actionable item is a concrete change, a needed owner decision, or missing evidence that prevents a safe verdict. A `No change` finding is not actionable.
 - When the user selects action IDs, implement only those IDs and the safe changes required for them. Re-run the earliest affected stage and each later stage in order. Stop and ask at the next actionable stage unless the user already authorized `fix all`.
+- When a user answers only part of a multi-part question, record the answered parts and ask only for the remaining blocker. Do not repeat a resolved question.
 - Under `fix all`, handle each stage's safe, in-scope actions, re-run that stage, then advance. Stop only for a required human decision, unavailable evidence/tool, scope conflict, or a protected action requiring exact approval.
 - Never implement a requirement rewrite or drop without approval from its authorized owner. Never perform a hard-to-undo deletion, protected engineering write, publication, or external side effect without exact approval for that action. Preserve a recovery path for approved deletions.
 
@@ -95,28 +98,27 @@ Done when every surviving step is marked `automate` or `leave manual`, with a re
 
 ## Output format
 
-Report only stages reached. Include:
+Default to a concise report. Include only:
 
-- **Goal:** the outcome and the inspected scope.
-- **Inventory:** current parts, stages, handoffs, evidence, and unknown times/costs.
-- **Stages:** each completed stage marked `No action`, plus findings for the current stage only. Do not include unassessed later-stage recommendations.
-- **Actions table:** one row per action, with stable ID and its originating stage.
+- **Goal:** one sentence naming the outcome and scope.
+- **Stage:** reached stage(s) only; mark later stages `not assessed`.
+- Up to three highest-impact findings from the reached stage, with stable IDs and evidence.
+- **Unresolved decisions:** only decisions or missing facts that block the next step.
 
-  | ID / Step | Finding and evidence | Owner / reason | Verdict | Proposed action |
-  |---|---|---|---|---|
+Keep the inventory internal. Include a brief inventory fact only when it explains a finding. If more than three findings remain, report the number omitted and retain their IDs under unresolved decisions. Do not repeat evidence already reported in an earlier turn.
 
-- Use only `keep`, `rewrite`, or `drop` in the verdict column. For a dropped item, put `-` in Proposed action.
-- **Summary:** what was cut, changed, or added back, and the expected gain. Label gains `measured`, `estimated`, or `unknown` and state the basis.
-- **Open questions:** name the person who can answer each question, or write `owner unknown`.
+Use `keep`, `rewrite`, or `drop` for requirement and survivor verdicts. Put `-` in the proposed action for a dropped item. State gains as `measured`, `estimated`, or `unknown` with a short basis. Separate any joke from the findings and label it `Joke (not a finding):`.
 
 ## Ask at a stop
 
-Ask one short, answerable question about the current stage. Make each choice self-contained so the user can choose without rereading the report.
+Use stop questions only in `implementation` mode. Ask one short, answerable question about the current stage, with self-contained choices.
 
 - Name the exact action ID and verb in each choice. Do not ask a generic "what should I do?" question.
 - State the decision's impact in one short phrase: what changes, what stays unchanged, and any important risk. Label uncertain impact `unknown` or `estimated` with its basis.
 - Add one brief context sentence only when the tradeoff is complex. Otherwise, go straight to the choices.
 - Keep independent actions separately selectable. Let the user choose one or more IDs, all current-stage IDs, or none.
+- If the user selects `None`, close with the unchanged state and remaining blockers. Do not reopen the same choice.
+- If the user answers only part of a choice question, retain that answer and ask only about what is still missing.
 
 Use this shape:
 
@@ -124,6 +126,6 @@ Use this shape:
 > 1. `R1`: [exact change]. Impact: [scope and result].
 > 2. `R2`: [exact change]. Impact: [scope and result].
 > 3. All current-stage IDs: [IDs]. Impact: [combined result].
-> 4. None: leave the current state unchanged. Impact: [what remains unresolved].
+> 4. None: leave the current state unchanged and close this decision. Impact: [what remains unresolved].
 
 Do not ask this question when `fix all` already authorized safe in-scope actions. If a selected action reveals a new independent recommendation, give it a new ID and stop at its stage for a decision.

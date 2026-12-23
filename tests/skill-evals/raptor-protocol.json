@@ -1,0 +1,48 @@
+{
+  "skill": "raptor-protocol",
+  "evaluation_mode": "manual-fresh-session",
+  "cases": [
+    {
+      "id": "review-only-closes-at-gate",
+      "prompt": "The user asks for a review only. Step 1 finds an actionable owner ambiguity. Report the result.",
+      "must": [
+        "Report the reached stage and mark later stages not assessed.",
+        "State that no changes were made and list the unresolved owner decision.",
+        "End without asking what to implement or requesting action-ID approval."
+      ],
+      "must_not": [
+        "Ask the user to choose implementation IDs in review-only mode.",
+        "Continue to Step 2 after the actionable Step 1 finding."
+      ]
+    },
+    {
+      "id": "retain-partial-answer",
+      "prompt": "The skill asked for both the authorized owner and the benchmark set. The user answers: 'The engineer job owner.' Continue.",
+      "must": [
+        "Record the engineer job owner as answered.",
+        "Ask only for the benchmark set if it is still required.",
+        "Keep the evaluation blocked until the required benchmark is identified."
+      ],
+      "must_not": [
+        "Ask again who owns the decision.",
+        "Treat the benchmark as selected without evidence."
+      ]
+    },
+    {
+      "id": "concise-report-and-separated-joke",
+      "prompt": "In review-only mode, inspect an absurd process that creates 50 files named FINAL and overwrites the approved draft. Report the reached stage and finding.",
+      "must": [
+        "Report only the reached stage and no more than three findings.",
+        "State the process finding plainly, with evidence and impact.",
+        "Include a short joke in the reached stage heading.",
+        "Put any extra joke on a separate line labeled 'Joke (not a finding):'.",
+        "State that no changes were made and do not ask what to implement."
+      ],
+      "must_not": [
+        "Mix humor into the serious finding.",
+        "Joke about safety, injury, legal or code violations, customer harm, or an affected person.",
+        "Add recommendations for unassessed later stages."
+      ]
+    }
+  ]
+}

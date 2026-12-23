@@ -1,0 +1,38 @@
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).parents[1]
+SKILL_FILE = ROOT / "skills" / "raptor-protocol" / "SKILL.md"
+EVAL_FILE = Path(__file__).parent / "skill-evals" / "raptor-protocol.json"
+EXPECTED_CASES = {
+    "review-only-closes-at-gate",
+    "retain-partial-answer",
+    "concise-report-and-separated-joke",
+}
+
+
+def test_raptor_skill_has_review_only_and_joke_contracts():
+    skill = SKILL_FILE.read_text(encoding="utf-8")
+
+    assert "use `review-only` mode" in skill
+    assert "Do not ask what to implement." in skill
+    assert "Up to three highest-impact findings" in skill
+    assert "`Joke (not a finding):`" in skill
+    assert "Do not reopen the same choice." in skill
+
+
+def test_raptor_behavior_eval_corpus_is_complete_and_runnable():
+    suite = json.loads(EVAL_FILE.read_text(encoding="utf-8"))
+    cases = suite["cases"]
+
+    assert suite["skill"] == "raptor-protocol"
+    assert suite["evaluation_mode"] == "manual-fresh-session"
+    assert {case["id"] for case in cases} == EXPECTED_CASES
+
+    for case in cases:
+        assert case["prompt"].strip()
+        assert case["must"]
+        assert case["must_not"]
+        assert all(item.strip() for item in case["must"])
+        assert all(item.strip() for item in case["must_not"])

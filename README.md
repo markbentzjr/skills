@@ -7,8 +7,8 @@ Personal agent skill collection.
 - **ego-a-website** — open a website with ego-browser and always leave it
   visible in Ego Lite for the user.
 - **raptor-protocol** — review the current workspace through five gated
-  improvement stages; stop at the first actionable stage unless the user
-  explicitly asks to fix all safe in-scope actions.
+  stages; review-only runs close at the first actionable stage, while approved
+  implementation follows selected actions.
 - **web-motion** — choose and integrate animation/interaction libraries (GSAP,
   Motion, Lenis, Three.js/R3F, PixiJS, Swiper, Lottie, and friends) so websites
   feel agency-designed rather than AI-generic.
