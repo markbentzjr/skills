@@ -111,10 +111,19 @@ Report only stages reached. Include:
 
 ## Ask at a stop
 
-Ask which current-stage action IDs the user wants:
+Ask one short, answerable question about the current stage. Make each choice self-contained so the user can choose without rereading the report.
 
-1. Implement all action IDs from this stage, then re-run and continue until the next actionable stage.
-2. Implement only the IDs I specify, plus changes required to implement them safely, then re-run and stop at the next actionable stage.
-3. Implement none; leave this as a report.
+- Name the exact action ID and verb in each choice. Do not ask a generic "what should I do?" question.
+- State the decision's impact in one short phrase: what changes, what stays unchanged, and any important risk. Label uncertain impact `unknown` or `estimated` with its basis.
+- Add one brief context sentence only when the tradeoff is complex. Otherwise, go straight to the choices.
+- Keep independent actions separately selectable. Let the user choose one or more IDs, all current-stage IDs, or none.
+
+Use this shape:
+
+> What should I implement at Step N?
+> 1. `R1`: [exact change]. Impact: [scope and result].
+> 2. `R2`: [exact change]. Impact: [scope and result].
+> 3. All current-stage IDs: [IDs]. Impact: [combined result].
+> 4. None: leave the current state unchanged. Impact: [what remains unresolved].
 
 Do not ask this question when `fix all` already authorized safe in-scope actions. If a selected action reveals a new independent recommendation, give it a new ID and stop at its stage for a decision.
