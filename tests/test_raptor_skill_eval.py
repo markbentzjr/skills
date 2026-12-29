@@ -8,6 +8,8 @@ EVAL_FILE = Path(__file__).parent / "skill-evals" / "raptor-protocol.json"
 EXPECTED_CASES = {
     "review-only-closes-at-gate",
     "unknown-authority-limitation-continues",
+    "mixed-cleanup-and-website-review",
+    "mirrored-publication-status",
     "retain-partial-answer",
     "concise-report-and-clear-decision",
 }
@@ -29,6 +31,14 @@ def test_raptor_skill_has_review_only_and_concise_decision_contracts():
     assert "group decision-blocking unnamed or unknown owners once under `Owner: unassigned`" in skill
     assert "One final **Evidence:** line" in skill
     assert "Do not reopen the same choice." in skill
+
+
+def test_website_example_is_bundled_and_reachable_from_skill_and_catalog():
+    example = SKILL_FILE.parent / "references" / "website-cleanup.md"
+    assert example.read_text(encoding="utf-8").strip()
+    for source in (SKILL_FILE, ROOT / "README.md"):
+        link = example.relative_to(source.parent).as_posix()
+        assert f"]({link})" in source.read_text(encoding="utf-8")
 
 
 def test_raptor_behavior_eval_corpus_is_complete_and_runnable():

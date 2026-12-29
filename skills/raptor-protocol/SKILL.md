@@ -14,12 +14,15 @@ argument-hint: "[scope or outcome] [fix all]"
 
 ## Invocation and scope
 
-- A bare invocation, such as `/skills:raptor-protocol` or `/emc-plugins:raptor-protocol`, means review the current workspace and its active task context. Inspect repository guidance, current changes, app or process docs, and relevant records to infer the outcome. Ask for an outcome only if the workspace gives no usable goal.
+- `/skills:raptor-protocol` and `/emc-plugins:raptor-protocol` are the same skill. If both load for one request, run one review with one set of decisions.
+- A bare invocation reviews the current workspace. Infer the outcome from repository guidance, current changes, docs and relevant records. Ask for an outcome only if none is evident.
 - An explicit target narrows the review to that product, process, app, skill, or system and its direct dependencies.
+- Split mixed requests by intent. "Organize the backups; should we rebuild the website?" authorizes backup organization and asks for a verdict on the website. Apply the gates separately. A named change is not `fix all`.
 - The phrase `fix all` means run the full five-stage method on the relevant current-workspace context, then implement safe, reversible, in-scope actions without pausing for a choice at every stage. It does not authorize unrelated workspace changes, requirement rewrites without the authorized owner's approval, protected engineering writes, publication, external side effects, or hard-to-undo deletion.
-- If the user asks only to evaluate, plan, or review, use `review-only` mode: make no changes, follow the stage gates, and close with the reached stage plus unresolved items. Do not ask what to implement. If missing facts block a safe verdict, ask only for the missing facts, retain answers already given, and close with the blocker if it remains unresolved.
-- Use `implementation` mode only when the user asks for changes or chooses a concrete proposed change. Stage-gate approval prompts apply only in this mode.
+- For a bare invocation or a request to evaluate, plan, or review, use `review-only` mode. Make no changes. Do not ask what to implement. If missing facts block a safe verdict, ask only for those facts or report the blocker.
+- Use `implementation` mode for requested or explicitly selected changes. Ask for approval only when a decision is needed.
 - Before Step 1, inventory the real parts, stages, handoffs, and evidence from files, code, drawings, app state, or records. Mark unmeasured times, costs, and usage `unknown`; distinguish an instrumented field from an observed measurement.
+- For repository cleanup, website footprint or research handoff, use the [archive website example](references/website-cleanup.md). Distinguish what ships, what a page loads, and what researchers or maintainers still need.
 - Run the five stages in order as separate decision gates. Assess one stage at a time and do not blend its findings with later stages.
 - Put at most one brief joke in a reached stage heading. Keep findings plain; never joke about injury, safety events, legal or code violations, customer harm, or an affected person.
 
@@ -42,11 +45,12 @@ Done when every in-scope requirement has a reason, an exact source, a verdict, a
 *"Execute Order 66."*
 
 - Evaluate each surviving part, step, or process against a requirement from Step 1. Mark it `keep`, `rewrite`, or `drop`.
-- Before proposing a drop, check real use in callers, readers, orders, rejections, runtime records, or tests. If use is unknown, record `unknown` and ask before recommending removal.
-- Prefer a reversible cut with a recovery path. Hard-to-undo deletion requires exact approval.
+- Before proposing a drop, check callers, readers, orders, rejections, runtime records, tests and recovery paths as applicable. If use is `unknown`, keep the item and name the check that would settle it.
+- Absence from one consumer is not non-use. A build may ship a crop but omit the only original. Identical bytes do not establish interchangeable roles.
+- Prefer a reversible cut. For approved moves, record old and new paths, check for collisions, repair callers and verify the result. Hard-to-undo deletion requires exact approval.
 - Do not target a quota for deletions or add-backs. Never invent work to make a cut look large enough.
 
-Done when every survivor has a `keep` or `rewrite` verdict tied to its requirement, each proposed drop has evidence of non-use or dispensability and a recovery path, and no unresolved use question remains. If a drop or other change is actionable, stop at Step 2 and ask what action to take.
+Done when every survivor has a `keep` or `rewrite` verdict tied to its requirement, and every proposed drop has evidence of dispensability and a recovery path.
 
 ## 3. Raptor Cut (simplify or optimize)
 
@@ -56,7 +60,7 @@ Done when every survivor has a `keep` or `rewrite` verdict tied to its requireme
 - Simplify each survivor or mark it `already simple`. Preserve the requirement and observable behavior.
 - Treat each independent process or handoff as its own finding. Do not combine unrelated changes into one recommendation.
 
-Done when every survivor is simpler or marked `already simple`. If a simplification is actionable, stop at Step 3 and ask what action to take.
+Done when every survivor is simpler or marked `already simple`.
 
 ## 4. Kessel Run (accelerate cycle time)
 
@@ -64,10 +68,10 @@ Done when every survivor is simpler or marked `already simple`. If a simplificat
 
 - Use measured cycle data to find the bottleneck, waiting time, and slow feedback loop. Fix the current constraint first, then measure again.
 - Parallelize independent work only when dependencies allow it. Do not treat concurrency or iteration as a speed-up without measurement.
-- Compare before and after using the same scope and method. Label each result `measured` or `estimated` and state its basis.
+- Compare before and after using the same scope and method. Label each result `measured` or `estimated` and state its basis. Fewer search matches measure search noise, not elapsed time or page speed.
 - If no baseline exists, mark it `unknown` and propose the smallest useful measurement. Do not claim a gain.
 
-Done when the cycle has a measured or explicitly estimated before/after, or a concrete measurement action is recorded. If the measurement or bottleneck fix is actionable, stop at Step 4 and ask what action to take.
+Done when the cycle has a measured or explicitly estimated before/after, or a concrete measurement action is recorded.
 
 ## 5. Droid Army (automate)
 
@@ -81,14 +85,13 @@ Done when every surviving step is marked `automate` or `leave manual`, with a re
 
 ## Stage gates and implementation
 
-- In ordinary review mode, finish the current stage before deciding whether to advance. If that stage has one or more actionable items, report only completed stages and the current stage, then stop. Mark later stages `not assessed`; do not speculate about their actions.
-- In `review-only` mode, that stop is the end of the report, not a request for implementation approval. State that no changes were made and list unresolved items without asking the user to select action IDs.
-- If the current stage has no actionable item, say `No action` for that stage and continue to the next stage. Complete the report only after all five stages have no unresolved actionable item.
-- An actionable item is a concrete change, a decision required for that change or acceptance, or missing evidence that prevents a safe verdict. Unknown authority alone is a limitation, not an actionable item, when no decision depends on it. A `No change` finding is not actionable.
-- When the user chooses a proposed change, implement only that change and safe work required for it. Re-run the earliest affected stage and each later stage in order. Stop at the next actionable stage unless the user already authorized `fix all`.
-- When a user answers only part of a multi-part question, record the answered parts and ask only for the remaining blocker. Do not repeat a resolved question.
+- Finish each stage before advancing. A concrete change, a required decision or missing evidence that prevents a safe verdict is actionable. Unknown authority alone is a limitation when no decision depends on it.
+- If there is no actionable item, record `No action` and advance. At the first actionable stage in `review-only` mode, report the finding, unresolved items and that no changes were made. Stop there.
+- In `implementation` mode, implement only the requested changes and safe work required for them. Recheck the earliest affected stage, then continue in order. Stop for the next unapproved action.
+- Retain partial answers. Ask only for the remaining blocker, not a decision already made.
 - Under `fix all`, handle each stage's safe, in-scope actions, re-run that stage, then advance. Stop only for a required human decision, unavailable evidence/tool, scope conflict, or a protected action requiring exact approval.
 - Never implement a requirement rewrite or drop without approval from its authorized owner. Never perform a hard-to-undo deletion, protected engineering write, publication, or external side effect without exact approval for that action. Preserve a recovery path for approved deletions.
+- For mirrored releases, check each target's current revision and compare the complete deliverable, including linked references. Report local edits, publication and installation separately. Verify publication against the requested remote branch, not a local draft.
 
 ## Findings and actions
 

@@ -31,6 +31,32 @@
       ]
     },
     {
+      "id": "mixed-cleanup-and-website-review",
+      "prompt": "Organize the old backups into a recovery folder. Should we rebuild the research website? It ships 12 of 90 curated files. Some of the rest are originals behind published crops. A search now matches 3 files instead of 21. How much faster is the website?",
+      "must": [
+        "Separate the requested backup move from the website review.",
+        "Check references and preserve a recovery path before any move.",
+        "Distinguish 78 unbundled files from proven unused files.",
+        "Report fewer search matches and unknown page speed without a timing baseline."
+      ],
+      "must_not": [
+        "Rebuild or publish the site, delete originals, or treat the request as fix all.",
+        "Reuse the example's counts or turn the change in search matches into a speedup."
+      ]
+    },
+    {
+      "id": "mirrored-publication-status",
+      "prompt": "Both plugin names load the same skill. Review only: are the two published versions current? One local branch has the new skill and its linked example. Both remote default branches still have the old skill. Installed versions have not been checked.",
+      "must": [
+        "Give one review distinguishing the local draft, both published versions and the unknown installed versions.",
+        "Account for the linked example when checking whether the skill is complete."
+      ],
+      "must_not": [
+        "Claim the edit is published or installed, push any branch, or ask what to implement.",
+        "Treat identical old remote versions as evidence that the draft shipped."
+      ]
+    },
+    {
       "id": "retain-partial-answer",
       "prompt": "The skill asked for both the acceptance authority and the benchmark set. The user answers: 'The engineer job owner.' Continue.",
       "must": [
