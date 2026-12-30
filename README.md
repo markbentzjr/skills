@@ -7,6 +7,9 @@ Personal agent skill collection.
 - **brainmaxxing** — bootstrap and operate a Devin-native `brain/` persistent-memory
   vault, with reflect, meditate, ruminate, plan, and review workflows adapted
   from poteto/brainmaxxing.
+- **poteto-mode** — Devin-native port of the core Cursor `pstack` operating
+  workflow: principles, playbooks, delegation discipline, verification gates,
+  and writing standards.
 - **ego-a-website** — open a website with ego-browser and always leave it
   visible in Ego Lite for the user.
 - **raptor-protocol** — review the current workspace through five gated
