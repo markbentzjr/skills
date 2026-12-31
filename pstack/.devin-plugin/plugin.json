@@ -1,0 +1,22 @@
+{
+  "name": "pstack",
+  "version": "0.9.0",
+  "description": "Devin-native port of poteto's rigorous engineering workflow skills.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/markbentzjr/skills/tree/master/pstack",
+  "repository": "https://github.com/markbentzjr/skills",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop",
+    "devin"
+  ],
+  "skills": "skills"
+}
