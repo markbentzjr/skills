@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-PSTACK = ROOT / "pstack"
+PSTACK = ROOT / "skills" / "pstack"
 SKILLS = PSTACK / "skills"
 
 ALLOWED_SKILL_FRONTMATTER = {
@@ -159,9 +159,14 @@ def test_setup_pstack_defaults_are_cost_conscious_and_exact():
         assert required in text
 
 
-def test_root_readme_documents_pstack_as_a_plugin_subfolder():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+def test_readmes_document_pstack_as_a_plugin_subfolder():
+    expected_install = "devin plugins install markbentzjr/skills#skills/pstack"
+    expected_local = "devin plugins install --local ./skills/pstack"
 
-    assert "devin plugins install markbentzjr/skills#pstack" in readme
-    assert "devin plugins install --local ./pstack" in readme
-    assert "skills/poteto-mode" not in readme
+    for readme in (ROOT / "README.md", PSTACK / "README.md"):
+        text = readme.read_text(encoding="utf-8")
+        assert expected_install in text
+        assert expected_local in text
+
+    root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "skills/poteto-mode" not in root_readme

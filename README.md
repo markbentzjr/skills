@@ -23,8 +23,8 @@ Personal agent skill collection.
 - **pstack** — the complete Devin-native port of poteto's MIT-licensed
   `pstack` workflow plugin, including `poteto-mode`, workflow skills,
   principle leaves, and the `poteto-agent` subagent. Install it with
-  `devin plugins install markbentzjr/skills#pstack` after pushing, or
-  `devin plugins install --local ./pstack` while developing locally.
+  `devin plugins install markbentzjr/skills#skills/pstack` after pushing, or
+  `devin plugins install --local ./skills/pstack` while developing locally.
 
 ## Layout
 
@@ -36,7 +36,7 @@ skills/
     scripts/      optional helper scripts
     templates/    optional project templates
 
-pstack/           installable Devin plugin subfolder
+skills/pstack/     installable Devin plugin subfolder
   .devin-plugin/
   agents/
   skills/

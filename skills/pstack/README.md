@@ -9,13 +9,13 @@ pstack is built around a simple operating posture: go deep first, write less slo
 From GitHub, after this repository is pushed:
 
 ```bash
-devin plugins install markbentzjr/skills#pstack
+devin plugins install markbentzjr/skills#skills/pstack
 ```
 
 For local development from a checkout of this repository:
 
 ```bash
-devin plugins install --local ./pstack
+devin plugins install --local ./skills/pstack
 ```
 
 Then invoke skills with the plugin namespace, for example `/pstack:poteto-mode`.
